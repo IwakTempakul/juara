@@ -156,13 +156,22 @@ h1{font-size:clamp(1.6rem,8vw,2.8rem)}
 #rest .p{width:clamp(18px,3.2dvh,24px);height:clamp(18px,3.2dvh,24px);font-size:clamp(.6rem,1.8dvh,.75rem)}
 .thx{flex:none;margin:4px 0 0;font-size:clamp(.6rem,1.6dvh,.72rem)}
 .ctl{flex:none;margin:4px 0 0}
-#go{font-size:.9rem;padding:8px 22px}
+#go,#tutup{font-size:.85rem;padding:8px 16px;white-space:nowrap}
 .fb{transition:opacity .7s,visibility .7s}
 .fb.hid{opacity:0;visibility:hidden;pointer-events:none}
 .slot .av{overflow:hidden;border:3px solid var(--c)}
 .slot .av img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .ped{overflow:hidden}
 .slot{justify-content:flex-end}
+.ctl{display:flex;gap:10px;justify-content:center}
+#credits{position:fixed;inset:0;z-index:60;background:#000;opacity:0;visibility:hidden;overflow:hidden;text-align:center;font-family:Helvetica,Arial,sans-serif}
+#credits.on{opacity:1;visibility:visible}
+#crl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px}
+#crl .role{font-size:clamp(.85rem,3.6vw,1.05rem);color:#cfcfcf;letter-spacing:.04em;margin:0 0 14px}
+#crl .who2{font-size:clamp(1.35rem,6.6vw,2rem);color:#fff;font-weight:400;margin:6px 0;line-height:1.25}
+#crl.show>*{animation:cin .12s linear both}
+@keyframes cin{from{opacity:0}to{opacity:1}}
+#crbtn{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;font-size:.85rem;padding:8px 18px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -195,10 +204,11 @@ h1{font-size:clamp(1.6rem,8vw,2.8rem)}
     <div id="count" aria-hidden="true"></div>
     <section id="rest" aria-label="Peringkat 4 sampai 10"><h2>Sepuluh Besar Lainnya</h2><ol id="list"></ol></section>
     <p class="thx" id="thx">Terima kasih atas kerja keras kalian semua. Sampai jumpa di semester berikutnya.</p>
-    <div class="ctl"><button id="go" class="fb hid" type="button">Ulangi Pengumuman</button></div>
+    <div class="ctl"><button id="go" class="fb hid" type="button">Ulangi Pengumuman</button><button id="tutup" class="fb hid" type="button">TUTUP</button></div>
   </section>
 </main>
 
+<div id="credits" aria-label="Penutup"><div id="crl"></div><button id="crbtn" class="fb hid" type="button">Ulangi dari Awal</button></div>
 <script>
 // Data contoh (33 murid). Ganti dengan data asli, urutan bebas.
 var siswa=[{n:"Aulia Rahmadhani",s:94.6},{n:"Muhammad Fajar Ramadhan",s:93.8},{n:"Siti Nurhaliza",s:93.1},{n:"Dimas Prasetyo",s:92.4},{n:"Rizka Amelia",s:91.9},{n:"Bagas Saputra",s:91.2},{n:"Nabila Putri Anjani",s:90.7},{n:"Yoga Pratama",s:90.1},{n:"Dewi Lestari",s:89.5},{n:"Reza Maulana",s:89.0},{n:"Putri Ayu Lestari",s:88.6},{n:"Fikri Hidayat",s:88.2},{n:"Salsabila Azzahra",s:87.9},{n:"Rangga Wijaya",s:87.5},{n:"Intan Permata Sari",s:87.1},{n:"Arif Budiman",s:86.8},{n:"Anisa Fitriani",s:86.4},{n:"Ilham Maulidi",s:86.0},{n:"Citra Kirana",s:85.7},{n:"Teguh Santoso",s:85.3},{n:"Lia Handayani",s:84.9},{n:"Raka Mahendra",s:84.6},{n:"Maya Safitri",s:84.2},{n:"Farhan Alfarizi",s:83.8},{n:"Zahra Nuraini",s:83.5},{n:"Galih Permana",s:83.1},{n:"Nurul Aini",s:82.7},{n:"Doni Kurniawan",s:82.4},{n:"Ratna Dewi",s:82.0},{n:"Hafiz Ramadhan",s:81.6},{n:"Tiara Anggraini",s:81.2},{n:"Eko Prasetya",s:80.8},{n:"Vina Oktaviani",s:80.3}];
@@ -264,6 +274,26 @@ $("bgo").onclick=function(){
 // alur pembukaan dan pengumuman juara (seperti sebelumnya)
 $("open").onclick=function(){document.body.classList.add("open");tone(300,0,.4,"triangle",.1);setTimeout(runBoard,1800)};
 $("go").onclick=function(){if(busy)return;fw=false;location.reload()};
+$("crbtn").onclick=function(){location.reload()};
+$("tutup").onclick=function(){if(busy)return;hideBtn("go");hideBtn("tutup");startCredits()};
+function startCredits(){
+  fw=false;var WALI="Hj. Siti Rahmawati, S.Pd.";
+  var ab=siswa.map(function(p){return p.n}).sort(function(a,b){return a.localeCompare(b,"id")}),
+      t3=urut.slice(0,3).map(function(p){return p.n}),
+      rest=ab.filter(function(n){return t3.indexOf(n)<0}),
+      cards=[["Directed by",[WALI]],["Starring",[t3[0]]],["Co-starring",[t3[1],t3[2]]]];
+  for(var i=0;i<rest.length;i+=5)cards.push([i?"And":"Also starring",rest.slice(i,i+5)]);
+  cards.push(["SMKN 6 Samarinda",["Kelas XI Kimia Analisis"]]);
+  var c=$("crl"),k=0;c.innerHTML="";$("credits").classList.add("on");
+  var ca=null;try{ca=new Audio("postcredit.mp3");var pr=ca.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
+  function next(){
+    if(k>=cards.length){try{ca.pause();ca.currentTime=0}catch(e){}showBtn("crbtn");return}
+    var cd=cards[k++];c.classList.remove("show");void c.offsetWidth;
+    c.innerHTML='<p class="role">'+cd[0]+'</p>'+cd[1].map(function(n){return '<p class="who2">'+n+'</p>'}).join("");
+    c.classList.add("show");setTimeout(next,k===cards.length?3200:2600);
+  }
+  setTimeout(next,900);
+}
 function run(){
   busy=true;$("go").disabled=true;
   var r=rank;setTimeout(function(){show(r)},900);
@@ -286,7 +316,7 @@ function show(r){
   setTimeout(function(){
     rank--;busy=false;
     if(rank>0)show(rank);
-    else{finale();showBtn("go")}
+    else{finale();showBtn("go");showBtn("tutup")}
   },2000);
 }
 function finale(){fw=true;loop();$("rest").classList.add("on");$("thx").classList.add("on");
