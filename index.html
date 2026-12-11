@@ -43,7 +43,7 @@ main{position:relative;z-index:10;max-width:480px;height:100%;margin:0 auto;padd
 .row .no{font:700 .8rem "Playfair Display",serif;color:var(--gold);text-align:center}
 .row .nn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-.row .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ef4444 0%,#f97316 25%,#eab308 50%,#84cc16 75%,#22c55e 100%) 0 0/100% 100% no-repeat}
+.row .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff0000 0%,#ffff00 50%,#00ff00 100%) 0 0/100% 100% no-repeat}
 .row .v{text-align:right;color:var(--gold2);font-variant-numeric:tabular-nums;font-weight:600}
 .row.dim{opacity:.22!important}
 .row.t1 .nn,.row.t1 .no{color:var(--gold)}.row.t2 .nn,.row.t2 .no{color:var(--silver)}.row.t3 .nn,.row.t3 .no{color:var(--bronze)}
@@ -83,7 +83,7 @@ main{position:relative;z-index:10;max-width:480px;height:100%;margin:0 auto;padd
 #lst{flex:1;min-height:0;width:100%;max-width:760px;margin:6px auto 8px}
 .row{display:block;position:absolute;top:0;left:0;border-radius:6px;background:rgba(255,255,255,.05);overflow:hidden;font-size:.64rem;line-height:1.05}
 .row .bar{position:absolute;inset:0;height:auto;border-radius:0;background:none;z-index:0}
-.row .bar i{height:100%;opacity:.5;border-radius:0}
+.row .bar i{height:100%;opacity:.7;border-radius:0}
 .row .no,.row .nn,.row .v{position:absolute;top:0;bottom:0;z-index:1;text-shadow:0 1px 2px #000}
 .row .no{left:0;width:20px;display:grid;place-items:center;font-size:.62rem}
 .row .nn{left:22px;right:34px;display:flex;align-items:center;white-space:normal;text-overflow:clip}
@@ -137,7 +137,7 @@ h1{font-size:clamp(1.6rem,8vw,2.8rem)}
 /* layar tetap: tanpa scroll, ukuran menyesuaikan tinggi layar */
 #stage.on{overflow:hidden}
 #stage .top{flex:none}
-#podium{flex:none;margin:4px 0 0;padding-top:0}
+#podium{flex:none;margin:12px 0 0;padding-top:0}
 .who{min-height:0;height:clamp(92px,19dvh,150px);padding:4px 2px 6px}
 .slot .av{width:clamp(36px,7dvh,56px);height:clamp(36px,7dvh,56px);font-size:clamp(1rem,2.6dvh,1.4rem);margin-bottom:4px}
 .slot[data-r="1"] .av{width:clamp(44px,8.5dvh,68px);height:clamp(44px,8.5dvh,68px);font-size:clamp(1.2rem,3.2dvh,1.8rem)}
@@ -172,6 +172,20 @@ h1{font-size:clamp(1.6rem,8vw,2.8rem)}
 #crl.show>*{animation:cin .12s linear both}
 @keyframes cin{from{opacity:0}to{opacity:1}}
 #crbtn{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;font-size:.85rem;padding:8px 18px;white-space:nowrap}
+#load{width:min(260px,72vw);margin-top:4px}
+.lbar{height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+#lfill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),#fff3c4);transition:width .3s}
+#ltxt{margin:12px 0 0;font-size:.85rem;letter-spacing:.06em}
+#ltxt.rdy{animation:blink 1.4s ease-in-out infinite;font-weight:600}
+@keyframes blink{50%{opacity:.35}}
+html.rdy,html.rdy body{cursor:pointer}
+.blink{animation:nmblink .55s ease-in-out infinite}
+@keyframes nmblink{0%,100%{opacity:1}50%{opacity:.15}}
+.avw{position:relative;line-height:0;margin-bottom:clamp(9px,2.2dvh,16px)}
+.slot[data-r="1"] .avw{margin-bottom:clamp(11px,2.7dvh,19px)}
+.slot .av{margin:0}
+.avw::after{content:"";position:absolute;inset:-28%;pointer-events:none;background:linear-gradient(160deg,#fff7d6,var(--c) 45%,var(--c));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cg fill=%27black%27%3E%3Cellipse cx=%2748.4%27 cy=%2795.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28150.0 48.4 95.0%29%27/%3E%3Cellipse cx=%2748.7%27 cy=%2787.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28214.0 48.7 87.0%29%27/%3E%3Cellipse cx=%2738.0%27 cy=%2793.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28163.5 38.0 93.4%29%27/%3E%3Cellipse cx=%2740.1%27 cy=%2785.7%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28227.5 40.1 85.7%29%27/%3E%3Cellipse cx=%2728.2%27 cy=%2789.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28177.0 28.2 89.4%29%27/%3E%3Cellipse cx=%2732.1%27 cy=%2782.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28241.0 32.1 82.4%29%27/%3E%3Cellipse cx=%2719.6%27 cy=%2783.2%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28190.5 19.6 83.2%29%27/%3E%3Cellipse cx=%2725.0%27 cy=%2777.3%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28254.5 25.0 77.3%29%27/%3E%3Cellipse cx=%2712.7%27 cy=%2775.2%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28204.0 12.7 75.2%29%27/%3E%3Cellipse cx=%2719.3%27 cy=%2770.7%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28268.0 19.3 70.7%29%27/%3E%3Cellipse cx=%277.8%27 cy=%2765.8%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28217.5 7.8 65.8%29%27/%3E%3Cellipse cx=%2715.3%27 cy=%2763.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28281.5 15.3 63.0%29%27/%3E%3Cellipse cx=%275.3%27 cy=%2755.5%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28231.0 5.3 55.5%29%27/%3E%3Cellipse cx=%2713.3%27 cy=%2754.5%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28295.0 13.3 54.5%29%27/%3E%3Cellipse cx=%275.3%27 cy=%2744.9%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28244.5 5.3 44.9%29%27/%3E%3Cellipse cx=%2713.2%27 cy=%2745.8%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28308.5 13.2 45.8%29%27/%3E%3Cellipse cx=%277.7%27 cy=%2734.6%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28258.0 7.7 34.6%29%27/%3E%3Cellipse cx=%2715.2%27 cy=%2737.3%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28322.0 15.2 37.3%29%27/%3E%3Cellipse cx=%2751.6%27 cy=%2795.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%2830.0 51.6 95.0%29%27/%3E%3Cellipse cx=%2751.3%27 cy=%2787.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-34.0 51.3 87.0%29%27/%3E%3Cellipse cx=%2762.0%27 cy=%2793.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%2816.5 62.0 93.4%29%27/%3E%3Cellipse cx=%2759.9%27 cy=%2785.7%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-47.5 59.9 85.7%29%27/%3E%3Cellipse cx=%2771.8%27 cy=%2789.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%283.0 71.8 89.4%29%27/%3E%3Cellipse cx=%2767.9%27 cy=%2782.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-61.0 67.9 82.4%29%27/%3E%3Cellipse cx=%2780.4%27 cy=%2783.2%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-10.5 80.4 83.2%29%27/%3E%3Cellipse cx=%2775.0%27 cy=%2777.3%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-74.5 75.0 77.3%29%27/%3E%3Cellipse cx=%2787.3%27 cy=%2775.2%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-24.0 87.3 75.2%29%27/%3E%3Cellipse cx=%2780.7%27 cy=%2770.7%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-88.0 80.7 70.7%29%27/%3E%3Cellipse cx=%2792.2%27 cy=%2765.8%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-37.5 92.2 65.8%29%27/%3E%3Cellipse cx=%2784.7%27 cy=%2763.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-101.5 84.7 63.0%29%27/%3E%3Cellipse cx=%2794.7%27 cy=%2755.5%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-51.0 94.7 55.5%29%27/%3E%3Cellipse cx=%2786.7%27 cy=%2754.5%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-115.0 86.7 54.5%29%27/%3E%3Cellipse cx=%2794.7%27 cy=%2744.9%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-64.5 94.7 44.9%29%27/%3E%3Cellipse cx=%2786.8%27 cy=%2745.8%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-128.5 86.8 45.8%29%27/%3E%3Cellipse cx=%2792.3%27 cy=%2734.6%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-78.0 92.3 34.6%29%27/%3E%3Cellipse cx=%2784.8%27 cy=%2737.3%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-142.0 84.8 37.3%29%27/%3E%3C/g%3E%3Cpath d=%27M48.6 91.0 A41 41 0 0 1 11.5 36.0%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.6%27/%3E%3Cpath d=%27M51.4 91.0 A41 41 0 0 0 88.5 36.0%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.6%27/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cg fill=%27black%27%3E%3Cellipse cx=%2748.4%27 cy=%2795.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28150.0 48.4 95.0%29%27/%3E%3Cellipse cx=%2748.7%27 cy=%2787.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28214.0 48.7 87.0%29%27/%3E%3Cellipse cx=%2738.0%27 cy=%2793.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28163.5 38.0 93.4%29%27/%3E%3Cellipse cx=%2740.1%27 cy=%2785.7%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28227.5 40.1 85.7%29%27/%3E%3Cellipse cx=%2728.2%27 cy=%2789.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28177.0 28.2 89.4%29%27/%3E%3Cellipse cx=%2732.1%27 cy=%2782.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28241.0 32.1 82.4%29%27/%3E%3Cellipse cx=%2719.6%27 cy=%2783.2%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28190.5 19.6 83.2%29%27/%3E%3Cellipse cx=%2725.0%27 cy=%2777.3%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28254.5 25.0 77.3%29%27/%3E%3Cellipse cx=%2712.7%27 cy=%2775.2%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28204.0 12.7 75.2%29%27/%3E%3Cellipse cx=%2719.3%27 cy=%2770.7%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28268.0 19.3 70.7%29%27/%3E%3Cellipse cx=%277.8%27 cy=%2765.8%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28217.5 7.8 65.8%29%27/%3E%3Cellipse cx=%2715.3%27 cy=%2763.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28281.5 15.3 63.0%29%27/%3E%3Cellipse cx=%275.3%27 cy=%2755.5%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28231.0 5.3 55.5%29%27/%3E%3Cellipse cx=%2713.3%27 cy=%2754.5%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28295.0 13.3 54.5%29%27/%3E%3Cellipse cx=%275.3%27 cy=%2744.9%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28244.5 5.3 44.9%29%27/%3E%3Cellipse cx=%2713.2%27 cy=%2745.8%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28308.5 13.2 45.8%29%27/%3E%3Cellipse cx=%277.7%27 cy=%2734.6%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28258.0 7.7 34.6%29%27/%3E%3Cellipse cx=%2715.2%27 cy=%2737.3%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28322.0 15.2 37.3%29%27/%3E%3Cellipse cx=%2751.6%27 cy=%2795.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%2830.0 51.6 95.0%29%27/%3E%3Cellipse cx=%2751.3%27 cy=%2787.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-34.0 51.3 87.0%29%27/%3E%3Cellipse cx=%2762.0%27 cy=%2793.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%2816.5 62.0 93.4%29%27/%3E%3Cellipse cx=%2759.9%27 cy=%2785.7%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-47.5 59.9 85.7%29%27/%3E%3Cellipse cx=%2771.8%27 cy=%2789.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%283.0 71.8 89.4%29%27/%3E%3Cellipse cx=%2767.9%27 cy=%2782.4%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-61.0 67.9 82.4%29%27/%3E%3Cellipse cx=%2780.4%27 cy=%2783.2%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-10.5 80.4 83.2%29%27/%3E%3Cellipse cx=%2775.0%27 cy=%2777.3%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-74.5 75.0 77.3%29%27/%3E%3Cellipse cx=%2787.3%27 cy=%2775.2%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-24.0 87.3 75.2%29%27/%3E%3Cellipse cx=%2780.7%27 cy=%2770.7%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-88.0 80.7 70.7%29%27/%3E%3Cellipse cx=%2792.2%27 cy=%2765.8%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-37.5 92.2 65.8%29%27/%3E%3Cellipse cx=%2784.7%27 cy=%2763.0%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-101.5 84.7 63.0%29%27/%3E%3Cellipse cx=%2794.7%27 cy=%2755.5%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-51.0 94.7 55.5%29%27/%3E%3Cellipse cx=%2786.7%27 cy=%2754.5%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-115.0 86.7 54.5%29%27/%3E%3Cellipse cx=%2794.7%27 cy=%2744.9%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-64.5 94.7 44.9%29%27/%3E%3Cellipse cx=%2786.8%27 cy=%2745.8%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-128.5 86.8 45.8%29%27/%3E%3Cellipse cx=%2792.3%27 cy=%2734.6%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-78.0 92.3 34.6%29%27/%3E%3Cellipse cx=%2784.8%27 cy=%2737.3%27 rx=%276.6%27 ry=%272.9%27 transform=%27rotate%28-142.0 84.8 37.3%29%27/%3E%3C/g%3E%3Cpath d=%27M48.6 91.0 A41 41 0 0 1 11.5 36.0%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.6%27/%3E%3Cpath d=%27M51.4 91.0 A41 41 0 0 0 88.5 36.0%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.6%27/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 0 5px var(--g))}
+.row .nn.long{font-size:.8em;line-height:1.05}
 </style>
 </head>
 <body>
@@ -183,12 +197,12 @@ h1{font-size:clamp(1.6rem,8vw,2.8rem)}
   <p>SMKN 6 Samarinda &middot; Semester Ganjil 2026/2027</p>
   <h1>Hasil Belajar<br>Semester Ganjil<br>Kelas XI Kimia Analisis</h1>
   <p style="margin-bottom:26px"></p>
-  <button id="open" type="button">Buka Tirai</button>
+  <div id="load"><div class="lbar"><i id="lfill"></i></div><p id="ltxt">Memuat sumber daya... 0%</p></div>
 </div>
 
 <main>
   <section id="board" aria-label="Nilai seluruh murid">
-    <h2 class="bh">Nilai Rata-rata Semester Ini</h2>
+    <h2 class="bh">Total Poin Semester Ini</h2>
     <p class="top" style="margin:0">Kelas XI Kimia Analisis</p>
     <ul id="lst"></ul>
     <button id="bgo" class="fb hid" type="button">Urutkan</button>
@@ -197,23 +211,26 @@ h1{font-size:clamp(1.6rem,8vw,2.8rem)}
   <section id="stage">
     <div class="top"><b>Juara Kelas Semester Ini</b></div>
     <div id="podium" aria-live="polite">
-      <div class="slot" data-r="2"><div class="who"><div class="av"></div><div class="nm"></div><div class="sc"><b>0.0</b> poin</div></div><div class="ped"><span>2</span></div></div>
-      <div class="slot" data-r="1"><div class="who"><div class="av"></div><div class="nm"></div><div class="sc"><b>0.0</b> poin</div></div><div class="ped"><span>1</span></div></div>
-      <div class="slot" data-r="3"><div class="who"><div class="av"></div><div class="nm"></div><div class="sc"><b>0.0</b> poin</div></div><div class="ped"><span>3</span></div></div>
+      <div class="slot" data-r="2"><div class="who"><div class="avw"><div class="av"></div></div><div class="nm"></div><div class="sc"><b>0</b> poin</div></div><div class="ped"><span>2</span></div></div>
+      <div class="slot" data-r="1"><div class="who"><div class="avw"><div class="av"></div></div><div class="nm"></div><div class="sc"><b>0</b> poin</div></div><div class="ped"><span>1</span></div></div>
+      <div class="slot" data-r="3"><div class="who"><div class="avw"><div class="av"></div></div><div class="nm"></div><div class="sc"><b>0</b> poin</div></div><div class="ped"><span>3</span></div></div>
     </div>
     <div id="count" aria-hidden="true"></div>
     <section id="rest" aria-label="Peringkat 4 sampai 10"><h2>Sepuluh Besar Lainnya</h2><ol id="list"></ol></section>
     <p class="thx" id="thx">Terima kasih atas kerja keras kalian semua. Sampai jumpa di semester berikutnya.</p>
-    <div class="ctl"><button id="go" class="fb hid" type="button">Ulangi Pengumuman</button><button id="tutup" class="fb hid" type="button">TUTUP</button></div>
+    <div class="ctl"><button id="go" class="fb hid" type="button">Ulangi Pengumuman</button><button id="tutup" class="fb hid" type="button">Akhiri</button></div>
   </section>
 </main>
 
-<div id="credits" aria-label="Penutup"><div id="crl"></div><button id="crbtn" class="fb hid" type="button">Ulangi dari Awal</button></div>
+<div id="credits" aria-label="Penutup"><div id="crl"></div></div>
 <script>
-// Data contoh (33 murid). Ganti dengan data asli, urutan bebas.
-var siswa=[{n:"Aulia Rahmadhani",s:94.6},{n:"Muhammad Fajar Ramadhan",s:93.8},{n:"Siti Nurhaliza",s:93.1},{n:"Dimas Prasetyo",s:92.4},{n:"Rizka Amelia",s:91.9},{n:"Bagas Saputra",s:91.2},{n:"Nabila Putri Anjani",s:90.7},{n:"Yoga Pratama",s:90.1},{n:"Dewi Lestari",s:89.5},{n:"Reza Maulana",s:89.0},{n:"Putri Ayu Lestari",s:88.6},{n:"Fikri Hidayat",s:88.2},{n:"Salsabila Azzahra",s:87.9},{n:"Rangga Wijaya",s:87.5},{n:"Intan Permata Sari",s:87.1},{n:"Arif Budiman",s:86.8},{n:"Anisa Fitriani",s:86.4},{n:"Ilham Maulidi",s:86.0},{n:"Citra Kirana",s:85.7},{n:"Teguh Santoso",s:85.3},{n:"Lia Handayani",s:84.9},{n:"Raka Mahendra",s:84.6},{n:"Maya Safitri",s:84.2},{n:"Farhan Alfarizi",s:83.8},{n:"Zahra Nuraini",s:83.5},{n:"Galih Permana",s:83.1},{n:"Nurul Aini",s:82.7},{n:"Doni Kurniawan",s:82.4},{n:"Ratna Dewi",s:82.0},{n:"Hafiz Ramadhan",s:81.6},{n:"Tiara Anggraini",s:81.2},{n:"Eko Prasetya",s:80.8},{n:"Vina Oktaviani",s:80.3}];
+// MAXS = perkiraan nilai maksimal total (12 mapel x 100). Data murid: urutan bebas.
+var MAXS=1200,siswa=[{n:"Abdi Fathoni",s:1048},{n:"Abdul Wahab",s:976},{n:"Aisyila Kurnia",s:1009},{n:"Alqus Khoiri Sabastian",s:942},{n:"Amelya Fitri",s:1006},{n:"Arnesya Febriana Dwi Wulandari Fatecha",s:983},{n:"Azriel Zailani",s:1029},{n:"Bastian Efendi",s:1041},{n:"Chila Nafisha Putri",s:964},{n:"Dennisa Serfiani",s:1034},{n:"Dewi Nur Maharani",s:1045},{n:"Fadhilah Nur Fauziyyah",s:1006},{n:"Fatimah Zahra",s:1025},{n:"Kartika Eka Pratiwi",s:1054},{n:"M. Abid Dhaifullah Fahrul",s:965},{n:"Maria Sinta Bela",s:968},{n:"Maulida Nadjhua",s:1029},{n:"Meylan Sari",s:1016},{n:"Muhammad Daffa Hafidz Dzaki Pahrein",s:950},{n:"Muhammad Rajabil Rahman",s:998},{n:"Muhammad Reno Pratama Putra",s:908},{n:"Muhammad Ridho",s:1006},{n:"Natasya Aulia Anggraeni",s:1007},{n:"Nur Syabila",s:1024},{n:"Putri Nur Azizah",s:1020},{n:"Respati Rangga Kienoya",s:1003},{n:"Reynold Nathanael Ziliwu",s:982},{n:"Rezqy Akbar Prasetyo",s:1012},{n:"Rizky Mahendra Simamora",s:1001},{n:"Steven Imanuel Yudhistira",s:965},{n:"Veronica Juanita Dastin",s:1000},{n:"Yuniar Qolby",s:988},{n:"Zhaky Andra Dinata",s:1039}];
 var BAR_MIN=78,BAR_MAX=96,H=34;
 var urut=siswa.slice().sort(function(a,b){return b.s-a.s});
+// Peringkat "padat": nilai sama = peringkat sama, peringkat berikutnya tetap berurutan (1,2,2,3,...)
+urut.forEach(function(p,i){p.rk=i===0?1:(Math.abs(p.s-urut[i-1].s)<1e-9?urut[i-1].rk:urut[i-1].rk+1)});
+function grp(r){return urut.filter(function(p){return p.rk===r})}
 var $=function(i){return document.getElementById(i)},rank=3,busy=false,snd=true,ac=null;
 // suara
 function tone(f,t,d,ty,v){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
@@ -233,9 +250,9 @@ var abjad=siswa.slice().sort(function(a,b){return a.n.localeCompare(b.n,"id")});
 var lst=$("lst"),rows=[],ord=abjad.slice(),PER=17,GAP=8;
 abjad.forEach(function(p,i){
   var li=document.createElement("li");li.className="row";
-  li.innerHTML='<span class="no"></span><span class="nn"></span><span class="bar"><i></i></span><span class="v">0.0</span>';
-  li.children[0].textContent=i+1;li.children[1].textContent=p.n;lst.appendChild(li);
-  rows.push({el:li,p:p,bar:li.querySelector("i"),v:li.querySelector(".v"),no:li.children[0]});
+  li.innerHTML='<span class="no"></span><span class="nn"></span><span class="bar"><i></i></span><span class="v">0</span>';
+  li.children[0].textContent=i+1;li.children[1].textContent=p.n;if(p.n.length>28)li.children[1].classList.add("long");lst.appendChild(li);
+  rows.push({el:li,p:p,bar:li.querySelector("i"),v:li.querySelector(".v"),no:li.children[0],nm:li.children[1]});
 });
 function follow(){}
 function pos(i){var W=lst.clientWidth,Hh=lst.clientHeight,cw=(W-GAP)/2,rh=Hh/PER,c=Math.floor(i/PER);return{x:c*(cw+GAP),y:(i%PER)*rh,w:cw,h:rh-3}}
@@ -244,13 +261,13 @@ addEventListener("resize",lay);
 function runBoard(){
   $("board").classList.add("on");lay();
   rows.forEach(function(r){r.el.style.opacity=1});
-  var top=Math.min(Math.max.apply(null,siswa.map(function(p){return p.s})),99.9),A=0.1,K=0.3,last=-1;
+  var top=Math.max.apply(null,siswa.map(function(p){return p.s})),A=1,K=0.3,last=-1;
   setTimeout(function(){var t0=performance.now();
     (function f(t){var el=(t-t0)/1000,cur=top-Math.max(0,(top+A/K)*Math.exp(-K*el)-A/K),all=true;
-      rows.forEach(function(r){var v=Math.min(cur,r.p.s);r.v.textContent=v.toFixed(1);
-        var w=Math.min(v,100);r.bar.style.width=w+"%";r.bar.style.backgroundSize=(10000/Math.max(w,1))+"% 100%";
+      rows.forEach(function(r){var v=Math.min(cur,r.p.s);r.v.textContent=Math.round(v);r.nm.classList.toggle("blink",v<r.p.s);
+        var w=Math.min(v/MAXS*100,100);r.bar.style.width=w+"%";r.bar.style.backgroundSize=(10000/Math.max(w,1))+"% 100%";
         if(v<r.p.s)all=false});
-      var q=Math.round(cur*10);if(q!==last){last=q;if(!all)tick(cur/100)}
+      var q=Math.round(cur);if(q!==last){last=q;if(!all)tick(cur/MAXS)}
       if(!all)requestAnimationFrame(f);else{fanfare();showBtn("bgo")}})(t0);
   },1000);
 }
@@ -262,36 +279,60 @@ $("bgo").onclick=function(){
   var b=this;hideBtn("bgo");
   if(!sorted){
     ord=urut;lay();
-    rows.forEach(function(r){var k=urut.indexOf(r.p);r.no.textContent=k+1;if(k<3)r.el.classList.add("t"+(k+1))});
+    rows.forEach(function(r){var k=urut.indexOf(r.p);r.no.textContent=r.p.rk;if(r.p.rk<=3)r.el.classList.add("t"+r.p.rk)});
     setTimeout(function(){sorted=true;b.textContent="Juara Kelas";fanfare();showBtn("bgo")},2200);
     return;
   }
-  rows.forEach(function(r){if(urut.indexOf(r.p)>2)r.el.classList.add("dim")});fanfare();
+  rows.forEach(function(r){if(r.p.rk>3)r.el.classList.add("dim")});fanfare();
   setTimeout(function(){$("board").classList.add("out")},1500);
   setTimeout(function(){$("board").classList.remove("on");$("stage").classList.add("on");growPodium();window.scrollTo(0,0);setTimeout(run,1200)},2500);
 };
 
 // alur pembukaan dan pengumuman juara (seperti sebelumnya)
-$("open").onclick=function(){document.body.classList.add("open");tone(300,0,.4,"triangle",.1);setTimeout(runBoard,1800)};
+var pca=new Audio("postcredit.mp3");pca.preload="auto";
+var oa=new Audio("open.mp3"),oaOk=true;oa.preload="auto";oa.onerror=function(){oaOk=false};
+function bukaSuara(){if(!oaOk){tone(300,0,.4,"triangle",.1);return}try{oa.currentTime=0;var pr=oa.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+var ready=false,opened=false,ld=0,tasks=[];
+function ldUpdate(){var pc=Math.round(ld/tasks.length*100);$("lfill").style.width=pc+"%";
+  if(ld>=tasks.length){if(!ready){ready=true;$("ltxt").textContent="Ketuk di mana saja untuk membuka tirai";$("ltxt").classList.add("rdy");document.documentElement.classList.add("rdy")}}
+  else $("ltxt").textContent="Memuat sumber daya... "+pc+"%"}
+function addTask(start){var d=false;function fin(){if(d)return;d=true;ld++;ldUpdate()}tasks.push(1);start(fin)}
+function initLoad(){
+["1.png","2.png","3.png"].forEach(function(u){addTask(function(fin){var im=new Image();im.onload=im.onerror=fin;im.src=u})});
+[pa,sa,ra,fa,pca,oa].forEach(function(a){addTask(function(fin){
+  if(a.readyState>=3||a.error)return fin();
+  a.addEventListener("canplaythrough",fin,{once:true});a.addEventListener("error",fin,{once:true});a.addEventListener("loadeddata",fin,{once:true});
+  try{a.load()}catch(e){fin()}})});
+addTask(function(fin){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fin,fin);else fin()});
+ldUpdate();
+setTimeout(function(){if(!ready){ld=tasks.length;ldUpdate()}},8000);
+}
+document.addEventListener("DOMContentLoaded",initLoad);
+document.addEventListener("click",function(){
+  if(!ready||opened)return;opened=true;
+  document.body.classList.add("open");bukaSuara();setTimeout(runBoard,1800)});
 $("go").onclick=function(){if(busy)return;fw=false;location.reload()};
-$("crbtn").onclick=function(){location.reload()};
+function keluar(){try{window.close()}catch(e){}setTimeout(function(){location.href="about:blank"},300)}
 $("tutup").onclick=function(){if(busy)return;hideBtn("go");hideBtn("tutup");startCredits()};
 function startCredits(){
-  fw=false;var WALI="Hj. Siti Rahmawati, S.Pd.";
+  fw=false;var WALI="Guritno Aditya Warman, S.Pd.";
   var ab=siswa.map(function(p){return p.n}).sort(function(a,b){return a.localeCompare(b,"id")}),
-      t3=urut.slice(0,3).map(function(p){return p.n}),
+      nm3=function(r){return grp(r).map(function(p){return p.n})},
+      t3=nm3(1).concat(nm3(2),nm3(3)),
       rest=ab.filter(function(n){return t3.indexOf(n)<0}),
-      cards=[["Directed by",[WALI]],["Starring",[t3[0]]],["Co-starring",[t3[1],t3[2]]]];
+      cards=[["Directed by",[WALI]],["Starring",nm3(1)],["Co-starring",nm3(2).concat(nm3(3))]];
   for(var i=0;i<rest.length;i+=5)cards.push([i?"And":"Also starring",rest.slice(i,i+5)]);
   cards.push(["SMKN 6 Samarinda",["Kelas XI Kimia Analisis"]]);
   var c=$("crl"),k=0;c.innerHTML="";$("credits").classList.add("on");
-  var ca=null;try{ca=new Audio("postcredit.mp3");var pr=ca.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
+  var ca=pca;try{ca.currentTime=0;ca.volume=1;var pr=ca.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
   function next(){
-    if(k>=cards.length){try{ca.pause();ca.currentTime=0}catch(e){}showBtn("crbtn");return}
+    if(k>=cards.length){try{ca.pause();ca.currentTime=0;ca.volume=1}catch(e){}setTimeout(keluar,600);return}
     var cd=cards[k++];c.classList.remove("show");void c.offsetWidth;
     c.innerHTML='<p class="role">'+cd[0]+'</p>'+cd[1].map(function(n){return '<p class="who2">'+n+'</p>'}).join("");
     c.classList.add("show");setTimeout(next,k===cards.length?3200:2600);
   }
+  var total=900;cards.forEach(function(_,i){total+=(i===cards.length-1?3200:2600)});
+  setTimeout(function(){var t0=performance.now();(function f(t){var q=Math.min((t-t0)/3000,1);try{ca.volume=1-q}catch(e){}if(q<1)requestAnimationFrame(f)})(t0)},total-3000);
   setTimeout(next,900);
 }
 function run(){
@@ -308,11 +349,11 @@ function growPodium(){
 }
 function slot(r){return document.querySelector('.slot[data-r="'+r+'"]')}
 function show(r){
-  var p=urut[r-1],sl=slot(r),nm=sl.querySelector(".nm"),sc=sl.querySelector(".sc b");
-  var av=sl.querySelector(".av"),im=new Image();im.alt=p.n;im.onerror=function(){av.textContent=ini(p.n)};im.src=r+".png";av.textContent="";av.appendChild(im);nm.textContent="";sc.textContent="0.0";
+  var G=grp(r),p=G[0],nama=G.map(function(x){return x.n}).join(" & "),sl=slot(r),nm=sl.querySelector(".nm"),sc=sl.querySelector(".sc b");
+  var av=sl.querySelector(".av"),im=new Image();im.alt=nama;im.onerror=function(){av.textContent=ini(p.n)};im.src=r+".png";av.textContent="";av.appendChild(im);nm.textContent="";sc.textContent="0";
   sl.classList.add("in");fanfare();burst(sl.getBoundingClientRect().left+sl.offsetWidth/2,innerHeight*.35,r===1?3:1);
-  var i=0;(function type(){if(i<p.n.length){nm.textContent=p.n.slice(0,++i);setTimeout(type,45)}})();
-  var t0=performance.now();(function cnt(t){var k=Math.min((t-t0)/1200,1);sc.textContent=(p.s*k).toFixed(1);if(k<1){tick(k);requestAnimationFrame(cnt)}else ding()})(t0);
+  var i=0;(function type(){if(i<nama.length){nm.textContent=nama.slice(0,++i);setTimeout(type,G.length>1?25:45)}})();
+  var t0=performance.now();(function cnt(t){var k=Math.min((t-t0)/1200,1);sc.textContent=Math.round(p.s*k);if(k<1){tick(k);requestAnimationFrame(cnt)}else ding()})(t0);
   setTimeout(function(){
     rank--;busy=false;
     if(rank>0)show(rank);
@@ -320,10 +361,13 @@ function show(r){
   },2000);
 }
 function finale(){fw=true;loop();$("rest").classList.add("on");$("thx").classList.add("on");
-  var iv=setInterval(function(){if(!fw){clearInterval(iv);return}burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.35),1)},900)}
+  (function ronde(){if(!fw)return;
+    var W=[1,.681,.464,.316,.215,.147,.1],q=Math.random()*2.923,n=1;for(var j=0;j<W.length;j++){if(q<W[j]){n=j+1;break}q-=W[j]}
+    for(var i=0;i<n;i++)setTimeout(function(){if(fw)burst(innerWidth*(.1+Math.random()*.8),innerHeight*(.1+Math.random()*.4),1)},Math.random()*500);
+    setTimeout(ronde,800+Math.random()*2200)})()}
 function reset(){fw=false;rank=3;document.querySelectorAll(".slot").forEach(function(e){e.classList.remove("in")});$("rest").classList.remove("on");$("thx").classList.remove("on");hideBtn("go");setTimeout(run,1200)}
 function ini(n){var a=n.split(" ");return(a[0][0]+(a[1]?a[1][0]:"")).toUpperCase()}
-var L=$("list");for(var i=3;i<urut.length&&i<10;i++){var li=document.createElement("li");li.innerHTML='<span class="p">'+(i+1)+'</span><span class="n"></span><span class="s">'+urut[i].s.toFixed(1)+"</span>";li.children[1].textContent=urut[i].n;L.appendChild(li)}
+var L=$("list");for(var i=0;i<urut.length;i++){if(urut[i].rk<4||urut[i].rk>10)continue;var li=document.createElement("li");li.innerHTML='<span class="p">'+urut[i].rk+'</span><span class="n"></span><span class="s">'+urut[i].s+"</span>";li.children[1].textContent=urut[i].n;L.appendChild(li)}
 // kembang api
 var cv=$("fw"),cx=cv.getContext("2d"),ps=[],fw=false,looping=false,cols=["#f6c453","#fff1b8","#ff5d6c","#6ee7ff","#b69cff","#ffffff"];
 function sz(){cv.width=innerWidth;cv.height=innerHeight}sz();addEventListener("resize",sz);
