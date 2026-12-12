@@ -25,6 +25,19 @@ background:repeating-linear-gradient(90deg,var(--crim) 0 34px,var(--crim2) 34px 
 #intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .8s}
 .open #intro{opacity:0;pointer-events:none}
 #intro p{margin:0;letter-spacing:.08em}
+/* pesan wali kelas: layar hitam, teks putih, tampil setelah tirai terbuka */
+#pesan{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;padding:clamp(18px,4vw,48px);overflow-y:auto;transition:opacity .9s}
+#pesan.out{opacity:0;pointer-events:none}
+#pesan .box{max-width:760px;width:100%;margin:auto;text-align:center}
+#pesan .ln{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s ease}
+.open #pesan .ln{opacity:1;transform:none;transition-delay:calc(1.3s + var(--i)*1.2s)}
+#pesan .pj{margin:0 0 clamp(10px,2.4dvh,22px);font:600 clamp(.7rem,1.8vw,.85rem)/1.4 "Montserrat",system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#fff}
+#pesan h2{margin:0 0 clamp(14px,3.2dvh,30px);font:700 clamp(1.6rem,5vw,2.6rem)/1.15 "Playfair Display",serif;color:#fff}
+#pesan p.tx{margin:0 0 clamp(10px,2.4dvh,20px);font:400 clamp(.95rem,2.4vw,1.25rem)/1.65 "Montserrat",system-ui,sans-serif;color:#fff}
+#pesan .ttd{margin-top:clamp(16px,3.4dvh,32px);font:600 clamp(.95rem,2.4vw,1.2rem)/1.4 "Montserrat",system-ui,sans-serif;color:#fff}
+#pesan .ttd small{display:block;margin-top:4px;font-weight:400;font-size:.8em;letter-spacing:.06em;color:#fff}
+#pesan .lnj{margin:clamp(18px,3.6dvh,34px) 0 0;font:400 .8rem "Montserrat",system-ui,sans-serif;letter-spacing:.14em;color:#fff}
+.open #pesan .lnj{animation:blink 1.6s ease-in-out infinite;animation-delay:calc(1.3s + var(--i)*1.2s + 1s)}
 h1{font-size:clamp(2.4rem,9vw,5.2rem);line-height:1.02;margin:.25em 0 .3em;font-weight:900;color:var(--gold);text-shadow:0 4px 0 #6d0b1a,0 0 40px rgba(246,196,83,.5)}
 button{font-size:1.2rem;font-weight:700;color:#2a1600;background:linear-gradient(#ffe38a,var(--gold) 55%,#d99c1e);border:0;border-radius:6px;padding:14px 34px;cursor:pointer;box-shadow:0 5px 0 #8a5d0a,0 0 30px rgba(246,196,83,.45)}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #8a5d0a}
@@ -46,6 +59,15 @@ main{position:relative;z-index:10;max-width:480px;height:100%;margin:0 auto;padd
 .row .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff0000 0%,#ffff00 50%,#00ff00 100%) 0 0/100% 100% no-repeat}
 .row .v{text-align:right;color:var(--gold2);font-variant-numeric:tabular-nums;font-weight:600}
 .row.dim{opacity:.22!important}
+/* penghitungan: murid yang nilainya masih bertambah dibuat mencolok, yang sudah selesai meredup */
+.row.hit{z-index:5;background:rgba(255,214,90,.30);animation:hitpulse .45s ease-in-out infinite alternate}
+.row.hit .nn{color:#fff!important;font-weight:800;opacity:1!important;text-shadow:0 0 8px rgba(255,214,90,.95),0 1px 2px #000}
+.row.hit .no{color:#fff!important}
+.row.hit .v{color:#fff;font-weight:800;font-size:1.3em;text-shadow:0 0 10px #ffd54a,0 0 4px #ffd54a}
+.row.hit .bar i{opacity:1!important;filter:brightness(1.35) saturate(1.4)}
+.row.done .bar i{opacity:.4}
+.row.done .nn,.row.done .no,.row.done .v{opacity:.6}
+@keyframes hitpulse{from{box-shadow:0 0 0 2px #ffe27a,0 0 8px 1px rgba(255,214,90,.55)}to{box-shadow:0 0 0 3px #fff,0 0 24px 6px rgba(255,214,90,.95)}}
 .row.t1 .nn,.row.t1 .no{color:var(--gold)}.row.t2 .nn,.row.t2 .no{color:var(--silver)}.row.t3 .nn,.row.t3 .no{color:var(--bronze)}
 .row.t1,.row.t2,.row.t3{font-weight:700}
 /* panggung juara */
@@ -206,6 +228,16 @@ html.rdy,html.rdy body{cursor:pointer}
   <div id="load"><div class="lbar"><i id="lfill"></i></div><p id="ltxt">Memuat sumber daya... 0%</p></div>
 </div>
 
+<div id="pesan" role="dialog" aria-label="Pesan Wali Kelas"><div class="box">
+  <p class="pj ln" style="--i:0">SMKN 6 Samarinda &middot; Kelas XI Kimia Analisis</p>
+  <h2 class="ln" style="--i:1">Pesan Wali Kelas</h2>
+  <p class="tx ln" style="--i:2">Anak-anakku sekalian, nilai adalah gambaran dari sebuah proses, bukan penentu masa depan kalian.</p>
+  <p class="tx ln" style="--i:3">Bagi yang berada di barisan atas, jagalah kerendahan hati. Bagi yang belum, jangan berkecil hati, karena selalu ada kesempatan untuk memperbaiki diri.</p>
+  <p class="tx ln" style="--i:4">Bapak bangga pada setiap usaha, kejujuran, dan kerja keras kalian. Teruslah belajar, saling membantu, dan jangan takut bermimpi tinggi.</p>
+  <div class="ttd ln" style="--i:5">Salam hangat,<br>Guritno Aditya Warman, S.Pd.<small>Wali Kelas XI Kimia Analisis</small></div>
+  <p class="lnj ln" id="lnj" style="--i:6">Ketuk untuk melanjutkan</p>
+</div></div>
+
 <main>
   <section id="board" aria-label="Nilai seluruh murid">
     <h2 class="bh">Total Poin Semester Ini</h2>
@@ -224,7 +256,7 @@ html.rdy,html.rdy body{cursor:pointer}
     <div id="count" aria-hidden="true"></div>
     <section id="rest" aria-label="Peringkat 4 sampai 10"><h2>Sepuluh Besar Lainnya</h2><ol id="list"></ol></section>
     <p class="thx" id="thx">Terima kasih atas kerja keras kalian semua. Sampai jumpa di semester berikutnya.</p>
-    <div class="ctl"><button id="go" class="fb hid" type="button">Ulangi Pengumuman</button><button id="tutup" class="fb hid" type="button">Akhiri</button></div>
+    <div class="ctl"><button id="go" class="fb hid" type="button">Ulangi Pengumuman</button><button id="tutup" class="fb hid" type="button">Penutup</button></div>
   </section>
 </main>
 
@@ -238,6 +270,15 @@ var urut=siswa.slice().sort(function(a,b){return b.s-a.s});
 urut.forEach(function(p,i){p.rk=i===0?1:(Math.abs(p.s-urut[i-1].s)<1e-9?urut[i-1].rk:urut[i-1].rk+1)});
 function grp(r){return urut.filter(function(p){return p.rk===r})}
 var $=function(i){return document.getElementById(i)},rank=3,busy=false,snd=true,ac=null;
+// semua suara halaman sebelumnya dimatikan saat halaman baru terbuka
+var gen=0,_klon=[],_cn=HTMLMediaElement.prototype.cloneNode;
+HTMLMediaElement.prototype.cloneNode=function(d){var c=_cn.call(this,d);_klon=_klon.filter(function(x){return !x.ended&&!x.paused});_klon.push(c);return c};
+function stopAll(){
+  gen++;
+  [pa,sa,ra,fa,la,da,pca,oa].concat(_klon).forEach(function(a){try{a.pause();a.currentTime=0}catch(e){}});
+  _klon=[];
+  try{if(ac){ac.close();ac=null}}catch(e){ac=null}
+}
 // suara
 function tone(f,t,d,ty,v){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
 var lastTick=0,pa=new Audio("point.mp3"),paOk=true;pa.preload="auto";pa.onerror=function(){paOk=false};
@@ -264,17 +305,21 @@ function follow(){}
 function pos(i){var W=lst.clientWidth,Hh=lst.clientHeight,cw=(W-GAP)/2,rh=Hh/PER,c=Math.floor(i/PER);return{x:c*(cw+GAP),y:(i%PER)*rh,w:cw,h:rh-3}}
 function lay(){rows.forEach(function(r){var p=pos(ord.indexOf(r.p));r.el.style.width=p.w+"px";r.el.style.height=p.h+"px";r.el.style.transform="translate("+p.x+"px,"+p.y+"px)"})}
 addEventListener("resize",lay);
+// penghitungan nilai: total DURASI detik, kecepatan terus melambat, 1 poin terakhir tepat 2 detik
+var DURASI=40;
+function cariK(top){var lo=1e-4,hi=5;for(var i=0;i<80;i++){var m=(lo+hi)/2;((Math.exp(m*DURASI)-1)/(Math.exp(2*m)-1)<top)?lo=m:hi=m}return (lo+hi)/2}
 function runBoard(){
   $("board").classList.add("on");lay();
   rows.forEach(function(r){r.el.style.opacity=1});
-  var top=Math.max.apply(null,siswa.map(function(p){return p.s})),A=1,K=0.3,last=-1;
+  var top=Math.max.apply(null,siswa.map(function(p){return p.s})),kk=cariK(top),vT=kk/(Math.exp(2*kk)-1),last=-1;
   setTimeout(function(){var t0=performance.now();
-    (function f(t){var el=(t-t0)/1000,cur=top-Math.max(0,(top+A/K)*Math.exp(-K*el)-A/K),all=true;
-      rows.forEach(function(r){var v=Math.min(cur,r.p.s);r.v.textContent=Math.round(v);r.nm.classList.toggle("blink",v<r.p.s);
+    (function f(t){var el=Math.min((t-t0)/1000,DURASI),cur=el>=DURASI?top:top-(vT/kk)*(Math.exp(kk*(DURASI-el))-1),all=true,dn=false;
+      rows.forEach(function(r){var v=Math.min(cur,r.p.s);r.v.textContent=v>=r.p.s?Math.round(r.p.s):Math.floor(v);var naik=v<r.p.s;r.el.classList.toggle("hit",naik);r.el.classList.toggle("done",!naik);if(!naik&&!r.fin){r.fin=true;dn=true}
         var w=Math.min(v/MAXS*100,100);r.bar.style.width=w+"%";r.bar.style.backgroundSize=(10000/Math.max(w,1))+"% 100%";
         if(v<r.p.s)all=false});
+      if(dn)doneSnd();
       var q=Math.round(cur);if(q!==last){last=q;if(!all)tick(cur/MAXS)}
-      if(!all)requestAnimationFrame(f);else{fanfare();showBtn("bgo")}})(t0);
+      if(!all)requestAnimationFrame(f);else{rows.forEach(function(r){r.el.classList.remove("hit","done")});fanfare();showBtn("bgo")}})(t0);
   },1000);
 }
 // urutkan, sorot tiga teratas, lanjut ke panggung
@@ -291,7 +336,7 @@ $("bgo").onclick=function(){
   }
   rows.forEach(function(r){if(r.p.rk>3)r.el.classList.add("dim")});fanfare();
   setTimeout(function(){$("board").classList.add("out")},1500);
-  setTimeout(function(){$("board").classList.remove("on");$("stage").classList.add("on");growPodium();window.scrollTo(0,0);setTimeout(run,1200)},2500);
+  setTimeout(function(){stopAll();$("board").classList.remove("on");$("stage").classList.add("on");growPodium();window.scrollTo(0,0);setTimeout(run,1200)},2500);
 };
 
 // alur pembukaan dan pengumuman juara (seperti sebelumnya)
@@ -305,7 +350,7 @@ function ldUpdate(){var pc=Math.round(ld/tasks.length*100);$("lfill").style.widt
 function addTask(start){var d=false;function fin(){if(d)return;d=true;ld++;ldUpdate()}tasks.push(1);start(fin)}
 function initLoad(){
 ["1.png","2.png","3.png"].forEach(function(u){addTask(function(fin){var im=new Image();im.onload=im.onerror=fin;im.src=u})});
-[pa,sa,ra,fa,la,pca,oa].forEach(function(a){addTask(function(fin){
+[pa,sa,ra,fa,la,da,pca,oa].forEach(function(a){addTask(function(fin){
   if(a.readyState>=3||a.error)return fin();
   a.addEventListener("canplaythrough",fin,{once:true});a.addEventListener("error",fin,{once:true});a.addEventListener("loadeddata",fin,{once:true});
   try{a.load()}catch(e){fin()}})});
@@ -316,19 +361,23 @@ setTimeout(function(){if(!ready){ld=tasks.length;ldUpdate()}},8000);
 document.addEventListener("DOMContentLoaded",initLoad);
 document.addEventListener("click",function(){
   if(!ready||opened)return;opened=true;
-  document.body.classList.add("open");bukaSuara();setTimeout(runBoard,1800)});
+  document.body.classList.add("open");bukaSuara();setTimeout(function(){pesanOk=true},1300+6*1200+1000)});
+var pesanOk=false,pesanDone=false;
+function lanjutPesan(){if(!pesanOk||pesanDone)return;pesanDone=true;stopAll();$("pesan").classList.add("out");setTimeout(function(){$("pesan").style.display="none";runBoard()},900)}
+$("pesan").addEventListener("click",lanjutPesan);
+document.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "||e.key==="ArrowRight")lanjutPesan()});
 $("go").onclick=function(){if(busy)return;fw=false;location.reload()};
 function keluar(){try{window.close()}catch(e){}setTimeout(function(){location.href="about:blank"},300)}
 $("tutup").onclick=function(){if(busy)return;hideBtn("go");hideBtn("tutup");startCredits()};
 function startCredits(){
-  fw=false;var WALI="Guritno Aditya Warman, S.Pd.";
+  stopAll();fw=false;var WALI="Guritno Aditya Warman, S.Pd.";
   var ab=siswa.map(function(p){return p.n}).sort(function(a,b){return a.localeCompare(b,"id")}),
       nm3=function(r){return grp(r).map(function(p){return p.n})},
       t3=nm3(1).concat(nm3(2),nm3(3)),
       rest=ab.filter(function(n){return t3.indexOf(n)<0}),
       cards=[["Directed by",[WALI]],["Starring",nm3(1)],["Co-starring",nm3(2).concat(nm3(3))]];
   for(var i=0;i<rest.length;i+=5)cards.push([i?"And":"Also starring",rest.slice(i,i+5)]);
-  cards.push(["SMKN 6 Samarinda",["Kelas XI Kimia Analisis"]]);
+  cards.push(["SMKN 6 Samarinda",["Kelas XI Kimia Analisis","2026"]]);
   var c=$("crl"),k=0;c.innerHTML="";$("credits").classList.add("on");
   var ca=pca;try{ca.currentTime=0;ca.volume=1;var pr=ca.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
   function next(){
@@ -378,8 +427,10 @@ var L=$("list");for(var i=0;i<urut.length;i++){if(urut[i].rk<4||urut[i].rk>10)co
 var cv=$("fw"),cx=cv.getContext("2d"),ps=[],fw=false,looping=false,cols=["#f6c453","#fff1b8","#ff5d6c","#6ee7ff","#b69cff","#ffffff"];
 function sz(){cv.width=innerWidth;cv.height=innerHeight}sz();addEventListener("resize",sz);
 var fa=new Audio("firework.mp3"),faOk=true;fa.preload="auto";fa.onerror=function(){faOk=false};
-function boom(d){if(!faOk||!snd)return;setTimeout(function(){try{var c=fa.cloneNode();c.volume=.8;var pr=c.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}},d)}
+function boom(d){if(!faOk||!snd)return;var g=gen;setTimeout(function(){if(g!==gen)return;try{var c=fa.cloneNode();c.volume=.8;var pr=c.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}},d)}
 // roket meluncur dari dasar layar ke titik letusan (audio launch.mp3 berhenti tepat sebelum letusan)
+var da=new Audio("done.mp3"),daOk=true;da.preload="auto";da.onerror=function(){daOk=false};
+function doneSnd(){if(!snd)return;if(!daOk){tone(880,0,.15,"sine",.08);tone(1318,.08,.2,"sine",.08);return}try{var c=da.cloneNode();c.volume=.9;var pr=c.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
 var la=new Audio("launch.mp3"),laOk=true,rk=[];la.preload="auto";la.onerror=function(){laOk=false};
 function launchSnd(D){
   if(!snd)return null;
@@ -389,7 +440,7 @@ function launchSnd(D){
 }
 function launch(x,y,col){
   var D=(la.duration&&isFinite(la.duration))?Math.min(Math.max(la.duration*1000,600),1600):900;
-  rk.push({sx:x+(Math.random()-.5)*90,x:x,y0:innerHeight+10,y1:y,t0:performance.now(),D:D,col:col,stop:launchSnd(D),px:null,py:null});
+  rk.push({sx:x+(Math.random()-.5)*90,x:x,y0:innerHeight+10,y1:y,t0:performance.now(),D:D,col:col,stop:launchSnd(D),g:gen,px:null,py:null});
   if(!looping)loop();
 }
 function explode(x,y,col){
@@ -400,14 +451,14 @@ function explode(x,y,col){
 function burst(x,y,m){
   for(var k=0;k<m;k++)(function(k){
     var cx0=x+(k?(Math.random()-.5)*420:0),cy0=y+(k?(Math.random()-.5)*200:0),col=cols[Math.floor(Math.random()*cols.length)];
-    setTimeout(function(){launch(cx0,cy0,col)},k*150);
+    var g=gen;setTimeout(function(){if(g===gen)launch(cx0,cy0,col)},k*150);
   })(k);
   if(!looping)loop()}
 function loop(){looping=true;cx.globalCompositeOperation="destination-out";cx.fillStyle="rgba(0,0,0,.18)";cx.fillRect(0,0,cv.width,cv.height);cx.globalCompositeOperation="lighter";
   ps=ps.filter(function(p){return p.l>0});
   rk=rk.filter(function(r){
     var t=(performance.now()-r.t0)/r.D;
-    if(t>=1){if(r.stop)r.stop();setTimeout(function(){explode(r.x,r.y1,r.col)},60);return false}
+    if(t>=1){if(r.stop)r.stop();setTimeout(function(){if(r.g===gen)explode(r.x,r.y1,r.col)},60);return false}
     var e=1-Math.pow(1-t,2),px=r.sx+(r.x-r.sx)*e,py=r.y0+(r.y1-r.y0)*e;
     cx.globalAlpha=1;cx.strokeStyle="#fff1b8";cx.lineWidth=3;cx.lineCap="round";cx.beginPath();cx.moveTo(r.px===null?px:r.px,r.py===null?py+14:r.py);cx.lineTo(px,py);cx.stroke();
     cx.fillStyle="#fff";cx.fillRect(px-2,py-2,4,4);
