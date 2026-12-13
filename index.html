@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Hasil Belajar Semester Ganjil Kelas XI Kimia Analisis</title>
 <meta name="claude:search" content="Halaman pengumuman juara kelas bergaya game bertema laboratorium kimia untuk Kelas XI Kimia Analisis. Setelah kertas rumus kimia dirobek, nama murid dan nilainya muncul dengan bar memanjang, lalu daftar diurutkan dan juara 3, 2, 1 diumumkan di podium dengan kembang api. Mirip acara awarding atau leaderboard.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600;800&display=swap">
 <style>
 :root{--night:#07081a;--gold:#f6c453;--gold2:#fff1b8;--crim:#8c1022;--crim2:#c4162f;--silver:#d5dbe8;--bronze:#e0985c;--txt:#f5efe0;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -287,6 +287,41 @@ main.quake{animation:guncang .6s}
 .ring{position:fixed;width:80px;height:80px;margin:-40px;border:4px solid var(--c);border-radius:50%;pointer-events:none;z-index:33;box-shadow:0 0 24px var(--c);animation:gelombang .9s ease-out forwards}
 @keyframes gelombang{to{scale:9;opacity:0}}
 .top b{background:linear-gradient(100deg,var(--gold) 40%,#fff 50%,var(--gold) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:sapu 3.5s linear infinite}
+
+#board.hentak2{animation:hentak2 .35s}
+@keyframes hentak2{20%{transform:translate(-8px,5px)}40%{transform:translate(8px,-5px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(4px,3px)}}
+main.quake{animation:guncang2 .85s}
+@keyframes guncang2{10%{transform:translate(-18px,10px) rotate(-1.2deg)}22%{transform:translate(16px,-12px) rotate(1.2deg)}34%{transform:translate(-14px,-8px) rotate(-.8deg)}48%{transform:translate(12px,8px)}62%{transform:translate(-8px,4px)}78%{transform:translate(5px,-2px)}}
+
+#intro h1{font-family:Cinzel,Georgia,serif;font-weight:900;font-size:clamp(1.6rem,7vw,3rem);line-height:1.18;letter-spacing:.03em;background:linear-gradient(180deg,#fffbe6 10%,#ffd964 50%,#c88a12 62%,#ffe9a0 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #5a3600) drop-shadow(0 0 14px rgba(255,207,74,.45))}
+
+#intro h1{font-family:"EB Garamond",Georgia,serif;font-weight:700;letter-spacing:.01em;line-height:1.2;background:none;color:#fff;-webkit-text-fill-color:#fff;filter:none;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+#intro p{font-family:"EB Garamond",Georgia,serif;font-size:1.1rem;letter-spacing:.02em;color:#e8dfc4}
+#intro .plak{background:#0b2038;border:1px solid #c9a95c;border-radius:4px;box-shadow:0 0 0 5px #0b2038,0 0 0 6px #c9a95c,0 14px 40px rgba(0,0,0,.45)}
+#intro #ltxt{color:#e8dfc4}#intro #lfill{background:#c9a95c}#intro .lbar{height:4px}
+
+#intro h1,#intro p{font-family:"STIX Two Text",Georgia,serif}
+#intro h1{color:#0d2b45;-webkit-text-fill-color:#0d2b45;text-shadow:none}
+#intro p{color:#1f4f66}
+#intro .plak{background:linear-gradient(rgba(20,110,140,.12) 1px,transparent 1px) 0 0/100% 20px,linear-gradient(90deg,rgba(20,110,140,.12) 1px,transparent 1px) 0 0/20px 100%,#fbfdfe;border:1.5px solid #0d2b45;box-shadow:0 0 0 5px #fbfdfe,0 0 0 6px #0d2b45,0 14px 40px rgba(0,0,0,.45)}
+.atom path{stroke:#0d5c75}.atom circle[r="4.2"]{fill:#0fa5b8;stroke:#0d2b45}
+.atom{filter:none}
+#intro .rumus{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-style:italic;font-size:.95rem;border-block:1px solid #0d2b45;padding:6px 0;margin:4px 0 16px}
+#intro #ltxt{color:#0d2b45}#intro #lfill{background:#0d5c75}#intro .lbar{background:#d5e5ec}
+
+/* tabung reaksi: mengisi dari bawah ke atas */
+#intro .lbar{position:relative;width:124px;height:36px;margin:48px auto;transform:rotate(-90deg);background:rgba(180,225,240,.25);border:2px solid #0d2b45;border-right:6px double #0d2b45;border-radius:18px 3px 3px 18px;overflow:hidden}
+#intro #lfill{height:100%;border-radius:0;position:relative;overflow:hidden;background:linear-gradient(#5ff0e0,#0fa5b8 55%,#0d6f8a);box-shadow:inset -3px 0 0 rgba(255,255,255,.85)}
+#lfill::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.9) 2px,transparent 3px) 0 4px/26px 18px,radial-gradient(circle,rgba(255,255,255,.7) 1.5px,transparent 2.5px) 11px 0/34px 24px;animation:didih 1.4s linear infinite}
+@keyframes didih{to{background-position:26px 4px,45px 0}}
+#intro .lbar::after{content:"";position:absolute;left:18px;right:6px;top:0;height:9px;background:repeating-linear-gradient(90deg,#0d2b45 0 1.5px,transparent 1.5px 12px)}
+.atom{width:clamp(80px,13dvh,130px)}
+
+#intro .lbar{transform:none;width:min(240px,100%);height:30px;margin:4px auto 0}
+#lfill::after{display:none}
+
+/* isi raksa: perak metalik dengan meniskus cembung */
+#intro #lfill{background:linear-gradient(#6b737c 0,#eef2f5 22%,#fff 30%,#aeb6be 52%,#59616a 78%,#c5ccd3 100%);border-radius:0 12px 12px 0/0 50% 50% 0;box-shadow:2px 0 4px rgba(0,0,0,.45),inset -2px 0 3px rgba(255,255,255,.8)}
 </style>
 </head>
 <body>
@@ -295,10 +330,10 @@ main.quake{animation:guncang .6s}
 <div class="kt" id="cl"></div>
 
 <div id="intro"><div class="plak"><svg class="atom" viewBox="-52 -52 104 104" aria-hidden="true"><defs><radialGradient id="pr" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ff5468"/><stop offset="1" stop-color="#3a1020"/></radialGradient><radialGradient id="ne" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#6f9dff"/><stop offset="1" stop-color="#3a1020"/></radialGradient></defs><g transform="rotate(0)"><path d="M46 0A46 17 0 1 1 -46 0A46 17 0 1 1 46 0" fill="none" stroke="#4ff0df" stroke-opacity=".7" stroke-width="1.2"/><circle r="4.2" fill="#8ffcff" stroke="#fff" stroke-width="1"><animateMotion dur="1.8s" begin="-0s" repeatCount="indefinite" path="M46 0A46 17 0 1 1 -46 0A46 17 0 1 1 46 0"/></circle></g><g transform="rotate(60)"><path d="M46 0A46 17 0 1 1 -46 0A46 17 0 1 1 46 0" fill="none" stroke="#4ff0df" stroke-opacity=".7" stroke-width="1.2"/><circle r="4.2" fill="#8ffcff" stroke="#fff" stroke-width="1"><animateMotion dur="2.2s" begin="-0.7s" repeatCount="indefinite" path="M46 0A46 17 0 1 1 -46 0A46 17 0 1 1 46 0"/></circle></g><g transform="rotate(120)"><path d="M46 0A46 17 0 1 1 -46 0A46 17 0 1 1 46 0" fill="none" stroke="#4ff0df" stroke-opacity=".7" stroke-width="1.2"/><circle r="4.2" fill="#8ffcff" stroke="#fff" stroke-width="1"><animateMotion dur="2.6s" begin="-1.6s" repeatCount="indefinite" path="M46 0A46 17 0 1 1 -46 0A46 17 0 1 1 46 0"/></circle></g><circle cx="-4" cy="-4" r="4.6" fill="url(#pr)"/><circle cx="4" cy="-4" r="4.6" fill="url(#ne)"/><circle cx="-6" cy="3" r="4.6" fill="url(#ne)"/><circle cx="6" cy="3" r="4.6" fill="url(#pr)"/><circle cx="0" cy="6" r="4.6" fill="url(#ne)"/><circle cx="0" cy="-7" r="4.6" fill="url(#pr)"/><circle cx="0" cy="0" r="4.6" fill="url(#pr)"/></svg>
-  <p>SMKN 6 Samarinda &middot; Semester Ganjil 2026/2027</p>
+  <p>SMKN 6 Samarinda</p>
   <h1>Hasil Belajar<br>Semester Ganjil<br>Kelas XI Kimia Analisis</h1>
   <p style="margin-bottom:26px"></p>
-  <div id="load"><div class="lbar"><i id="lfill"></i></div><p id="ltxt">Memuat sumber daya... 0%</p></div>
+  <p class="rumus">Tahun Ajaran 2026/2027</p><div id="load"><div class="lbar"><i id="lfill"></i></div><p id="ltxt">Memuat sumber daya... 0%</p></div>
 </div></div>
 
 <div id="pesan" role="dialog" aria-label="Pesan Wali Kelas"><div class="box">
@@ -395,12 +430,13 @@ function runBoard(){
         var w=Math.min(v/MAXS*100,100);
         if(!naik||Math.abs(w-(r.lw||0))>=.12){r.lw=w;r.bar.style.width=w+"%";r.bar.style.backgroundSize=(10000/Math.max(w,1))+"% 100%"}
         if(naik)all=false;else{r.fin=true;dn=true;r.el.classList.remove("hit");r.el.classList.add("done")}});
-      if(dn)doneSnd();
+      if(dn){doneSnd();getar($("board"),"hentak2",220);}
       if(chg&&!all)tick(cur/MAXS);
       if(!all)requestAnimationFrame(f);else{rows.forEach(function(r){r.el.classList.remove("hit","done")});fanfare();showBtn("bgo")}})(t0);
   },1000);
 }
 // urutkan, sorot tiga teratas, lanjut ke panggung
+function getar(el,c,ms){if(navigator.vibrate)navigator.vibrate(ms);el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
 function showBtn(id){setTimeout(function(){var b=$(id);b.disabled=false;b.classList.remove("hid")},500)}
 function hideBtn(id){var b=$(id);b.disabled=true;b.classList.add("hid")}
 var sorted=false;
@@ -528,7 +564,7 @@ function slot(r){return document.querySelector('.slot[data-r="'+r+'"]')}
 function show(r){
   var G=grp(r),p=G[0],nama=G.map(function(x){return x.n}).join(" & "),sl=slot(r),nm=sl.querySelector(".nm"),sc=sl.querySelector(".sc b");
   var av=sl.querySelector(".av"),im=new Image();im.alt=nama;im.onerror=function(){av.textContent=ini(p.n)};im.src=r+".png";av.textContent="";av.appendChild(im);nm.textContent="";sc.textContent="0";
-  sl.classList.add("in");fanfare();var fl=$("flash"),mn=document.querySelector("main");fl.style.setProperty("--c",["#ffcf4a","#dce9f5","#f29a62"][r-1]);fl.classList.remove("go");void fl.offsetWidth;fl.classList.add("go");var cn=$("count");cn.textContent=r;cn.classList.remove("pop");void cn.offsetWidth;cn.classList.add("pop");var bx=sl.getBoundingClientRect(),rg=document.createElement("i");rg.className="ring";rg.style.cssText="left:"+(bx.left+bx.width/2)+"px;top:"+(bx.top+bx.height/3)+"px;--c:"+["#ffcf4a","#dce9f5","#f29a62"][r-1];document.body.appendChild(rg);setTimeout(function(){rg.remove()},1000);if(navigator.vibrate)navigator.vibrate(r===1?[80,40,160]:60);if(r===1){mn.classList.add("quake");setTimeout(function(){mn.classList.remove("quake")},700)}burst(sl.getBoundingClientRect().left+sl.offsetWidth/2,innerHeight*.35,r===1?3:1);
+  sl.classList.add("in");fanfare();var fl=$("flash"),mn=document.querySelector("main");fl.style.setProperty("--c",["#ffcf4a","#dce9f5","#f29a62"][r-1]);fl.classList.remove("go");void fl.offsetWidth;fl.classList.add("go");var cn=$("count");cn.textContent=r;cn.classList.remove("pop");void cn.offsetWidth;cn.classList.add("pop");var bx=sl.getBoundingClientRect(),rg=document.createElement("i");rg.className="ring";rg.style.cssText="left:"+(bx.left+bx.width/2)+"px;top:"+(bx.top+bx.height/3)+"px;--c:"+["#ffcf4a","#dce9f5","#f29a62"][r-1];document.body.appendChild(rg);setTimeout(function(){rg.remove()},1000);if(navigator.vibrate)navigator.vibrate(r===1?[300,60,300,60,600]:[250,50,250]);if(r===1){mn.classList.add("quake");setTimeout(function(){mn.classList.remove("quake")},900)}burst(sl.getBoundingClientRect().left+sl.offsetWidth/2,innerHeight*.35,r===1?3:1);
   var i=0;(function type(){if(i<nama.length){nm.textContent=nama.slice(0,++i);setTimeout(type,G.length>1?25:45)}})();
   var t0=performance.now();(function cnt(t){var k=Math.min((t-t0)/1200,1);sc.textContent=Math.round(p.s*k);if(k<1){tick(k);requestAnimationFrame(cnt)}else ding()})(t0);
   setTimeout(function(){
