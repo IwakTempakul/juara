@@ -360,25 +360,51 @@ button:active:not(:disabled){transform:translateY(1px);box-shadow:0 0 0 3px rgba
 #count{-webkit-text-stroke:0;color:#f1dc9a;text-shadow:0 4px 0 rgba(0,0,0,.5)}
 
 /* tema papan total poin: merah marun & emas */
-body:has(#board.on){background:radial-gradient(ellipse 90% 60% at 50% 100%,rgba(200,70,90,.35),transparent 70%),radial-gradient(ellipse at 50% 0,#5c1a2f,#1c0710 70%)}
-body:has(#board.on)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='145'%3E%3Cpath d='M42 0v24L0 48v49l42 24v24M42 121l42-24V48L42 24' fill='none' stroke='%23ffc98a' stroke-opacity='.1' stroke-width='1.5'/%3E%3C/svg%3E")}
-body:has(#board.on) .bub i{border-color:rgba(255,205,160,.5)}
-body:has(#board.on) .row:not(.hit),body:has(#board.on) .row.t1:not(.hit),body:has(#board.on) .row.t2:not(.hit),body:has(#board.on) .row.t3:not(.hit){background:rgba(255,215,190,.08);box-shadow:inset 0 0 0 1.5px rgba(255,222,190,.5),inset 0 5px 7px -4px rgba(255,255,255,.28)}
-body:has(#board.on) .row .no{color:#ffd9b0}
-body:has(#board.on) .bh::after{background:#e0b25c}
-body:has(#board.on) button{background:linear-gradient(#7b2742,#4a1024);border-color:#e0b25c;color:#fbe9c0}
+body:has(:is(#board.on,#stage.on)){background:radial-gradient(ellipse 90% 60% at 50% 100%,rgba(200,70,90,.35),transparent 70%),radial-gradient(ellipse at 50% 0,#5c1a2f,#1c0710 70%)}
+body:has(:is(#board.on,#stage.on))::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='145'%3E%3Cpath d='M42 0v24L0 48v49l42 24v24M42 121l42-24V48L42 24' fill='none' stroke='%23ffc98a' stroke-opacity='.1' stroke-width='1.5'/%3E%3C/svg%3E")}
+body:has(:is(#board.on,#stage.on)) .bub i{border-color:rgba(255,205,160,.5)}
+body:has(:is(#board.on,#stage.on)) .row:not(.hit),body:has(:is(#board.on,#stage.on)) .row.t1:not(.hit),body:has(:is(#board.on,#stage.on)) .row.t2:not(.hit),body:has(:is(#board.on,#stage.on)) .row.t3:not(.hit){background:rgba(255,215,190,.08);box-shadow:inset 0 0 0 1.5px rgba(255,222,190,.5),inset 0 5px 7px -4px rgba(255,255,255,.28)}
+body:has(:is(#board.on,#stage.on)) .row .no{color:#ffd9b0}
+body:has(:is(#board.on,#stage.on)) .bh::after{background:#e0b25c}
+body:has(:is(#board.on,#stage.on)) button{background:linear-gradient(#7b2742,#4a1024);border-color:#e0b25c;color:#fbe9c0}
 
 /* papan total poin: hijau zamrud tua (ganti dari marun) */
-body:has(#board.on){background:radial-gradient(ellipse 90% 60% at 50% 100%,rgba(50,190,130,.3),transparent 70%),radial-gradient(ellipse at 50% 0,#0e4a38,#04140e 70%)}
-body:has(#board.on) button{background:linear-gradient(#17664e,#0a3a2b);border-color:#e0b25c;color:#fbe9c0}
+body:has(:is(#board.on,#stage.on)){background:radial-gradient(ellipse 90% 60% at 50% 100%,rgba(50,190,130,.3),transparent 70%),radial-gradient(ellipse at 50% 0,#0e4a38,#04140e 70%)}
+body:has(:is(#board.on,#stage.on)) button{background:linear-gradient(#17664e,#0a3a2b);border-color:#e0b25c;color:#fbe9c0}
 
 /* papan total poin: hitam beraksen emas */
-body:has(#board.on){background:radial-gradient(ellipse 80% 45% at 50% 100%,rgba(224,178,92,.2),transparent 70%),radial-gradient(ellipse at 50% 0,#1b1812,#050505 70%)}
-body:has(#board.on) .bub i{border-color:rgba(224,178,92,.45)}
-body:has(#board.on) .row:not(.hit),body:has(#board.on) .row.t1:not(.hit),body:has(#board.on) .row.t2:not(.hit),body:has(#board.on) .row.t3:not(.hit){background:rgba(224,178,92,.07);box-shadow:inset 0 0 0 1.5px rgba(224,178,92,.55),inset 0 5px 7px -4px rgba(255,235,190,.22)}
-body:has(#board.on) .row .no{color:#e0b25c}
-body:has(#board.on) button{background:linear-gradient(#1d1a14,#080808);border-color:#e0b25c;color:#f1dc9a}
+body:has(:is(#board.on,#stage.on)){background:radial-gradient(ellipse 80% 45% at 50% 100%,rgba(224,178,92,.2),transparent 70%),radial-gradient(ellipse at 50% 0,#1b1812,#050505 70%)}
+body:has(:is(#board.on,#stage.on)) .bub i{border-color:rgba(224,178,92,.45)}
+body:has(:is(#board.on,#stage.on)) .row:not(.hit),body:has(:is(#board.on,#stage.on)) .row.t1:not(.hit),body:has(:is(#board.on,#stage.on)) .row.t2:not(.hit),body:has(:is(#board.on,#stage.on)) .row.t3:not(.hit){background:rgba(224,178,92,.07);box-shadow:inset 0 0 0 1.5px rgba(224,178,92,.55),inset 0 5px 7px -4px rgba(255,235,190,.22)}
+body:has(:is(#board.on,#stage.on)) .row .no{color:#e0b25c}
+body:has(:is(#board.on,#stage.on)) button{background:linear-gradient(#1d1a14,#080808);border-color:#e0b25c;color:#f1dc9a}
 #pesan h2{color:#ffc72c;-webkit-text-fill-color:#ffc72c;text-shadow:none}
+
+/* podium = tabung reaksi berisi raksa, meniskus cembung */
+.ped{position:relative;width:60%;max-width:92px;border:2px solid rgba(220,242,255,.8);border-top:5px double rgba(235,248,255,.95);border-radius:3px 3px 40px 40px/3px 3px 30px 30px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(190,230,245,.06) 30%,rgba(190,230,245,.06) 70%,rgba(255,255,255,.14));overflow:hidden}
+.ped::before{content:"";position:absolute;left:3px;right:3px;bottom:3px;height:86%;border-radius:50% 50% 32px 32px/13px 13px 24px 24px;background:var(--mg)}
+.ped span{position:relative;z-index:1;color:#1a1000;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.slot[data-r="1"]{--mg:linear-gradient(90deg,#8a5a00,#e2a61b 18%,#fff3b0 34%,#f0b72a 60%,#8a5a00)}
+.slot[data-r="2"]{--mg:linear-gradient(90deg,#62768c,#c9d8e8 18%,#fff 34%,#b2c4d6 60%,#62768c)}
+.slot[data-r="3"]{--mg:linear-gradient(90deg,#6a3216,#d9854a 18%,#ffd8b4 34%,#c9723a 60%,#6a3216)}
+
+/* kilau podium disamakan dengan kilau foto: gradasi, 3.2s, ease-in-out, jeda 0/.5/1s */
+.ped::after,.slot.in .ped::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) 100% 0/260% 100% no-repeat;animation:kilauP 3.2s ease-in-out infinite}
+@keyframes kilauP{0%{background-position:100% 0}50%,100%{background-position:0 0}}
+.slot[data-r="2"] .ped::after,.slot.in[data-r="2"] .ped::after{animation-delay:.5s}
+.slot[data-r="3"] .ped::after,.slot.in[data-r="3"] .ped::after{animation-delay:1s}
+
+/* latar skor & podium: biru malam kontras (teks emas/putih dan foto jelas, raksa abu terlihat) */
+body:has(:is(#board.on,#stage.on)){background:radial-gradient(ellipse 80% 50% at 50% 100%,rgba(224,178,92,.16),transparent 70%),radial-gradient(ellipse at 50% 0,#244a76,#0b1c32 72%)}
+body:has(:is(#board.on,#stage.on)) button{background:linear-gradient(#1b4170,#0b2240)}
+
+/* foto podium: siluet -> r.png (2s) -> rr.png (2s) */
+.slot .av{position:relative}
+.slot .av img{transition:filter 2s ease-in-out}
+.slot .av img{filter:brightness(1) grayscale(0)}
+.slot .av img.s1{filter:brightness(0) grayscale(1)}
+.slot .av img.s2{filter:brightness(1) grayscale(1)}
+.slot .av img.b2{position:absolute;inset:0;opacity:0;transition:opacity 2s ease-in-out}
 </style>
 </head>
 <body>
@@ -428,7 +454,7 @@ body:has(#board.on) button{background:linear-gradient(#1d1a14,#080808);border-co
 <div id="credits" aria-label="Penutup"><div id="crl"></div></div>
 <script>
 // MAXS = perkiraan nilai maksimal total (12 mapel x 100). Data murid: urutan bebas.
-var MAXS=1000,siswa=[{n:"Abdi Fathoni",s:893},{n:"Abdul Wahab",s:835},{n:"Aisyila Kurnia",s:854},{n:"Alqus Khoiri Sabastian",s:805},{n:"Amelya Fitri",s:843},{n:"Arnesya Febriana Dwi Wulandari Fatecha",s:820},{n:"Azriel Zailani",s:898},{n:"Bastian Efendi",s:863},{n:"Chila Nafisha Putri",s:820},{n:"Dennisa Serfiani",s:887},{n:"Dewi Nur Maharani",s:876},{n:"Fadhilah Nur Fauziyyah",s:863},{n:"Fatimah Zahra",s:887},{n:"Kartika Eka Pratiwi",s:902},{n:"M. Abid Dhaifullah Fahrul",s:816},{n:"Maria Sinta Bela",s:820},{n:"Maulida Nadjhua",s:880},{n:"Meylan Sari",s:867},{n:"Muhammad Daffa Hafidz Dzaki Pahrein",s:802},{n:"Muhammad Rajabil Rahman",s:849},{n:"Muhammad Reno Pratama Putra",s:806},{n:"Muhammad Ridho",s:841},{n:"Natasya Aulia Anggraeni",s:846},{n:"Nur Syabila",s:869},{n:"Putri Nur Azizah",s:879},{n:"Respati Rangga Kienoya",s:848},{n:"Reynold Nathanael Ziliwu",s:752},{n:"Rezqy Akbar Prasetyo",s:879},{n:"Rizky Mahendra Simamora",s:827},{n:"Steven Imanuel Yudhistira",s:762},{n:"Veronica Juanita Dastin",s:823},{n:"Yuniar Qolby",s:829},{n:"Zhaky Andra Dinata",s:877}];
+var MAXS=1000,siswa=[{n:"Abdi Fathoni",s:893},{n:"Abdul Wahab",s:835},{n:"Aisyila Kurnia",s:854},{n:"Alqus Khoiri Sabastian",s:805},{n:"Amelya Fitri",s:843},{n:"Arnesya Febriana D. W. F.",s:820},{n:"Azriel Zailani",s:898},{n:"Bastian Efendi",s:863},{n:"Chila Nafisha Putri",s:820},{n:"Dennisa Serfiani",s:887},{n:"Dewi Nur Maharani",s:876},{n:"Fadhilah Nur Fauziyyah",s:863},{n:"Fatimah Zahra",s:887},{n:"Kartika Eka Pratiwi",s:902},{n:"M. Abid Dhaifullah Fahrul",s:816},{n:"Maria Sinta Bela",s:820},{n:"Maulida Nadjhua",s:880},{n:"Meylan Sari",s:867},{n:"Muhammad Daffa Hafidz D. P.",s:802},{n:"Muhammad Rajabil Rahman",s:849},{n:"Muhammad Reno Pratama P.",s:806},{n:"Muhammad Ridho",s:841},{n:"Natasya Aulia Anggraeni",s:846},{n:"Nur Syabila",s:869},{n:"Putri Nur Azizah",s:879},{n:"Respati Rangga Kienoya",s:848},{n:"Reynold Nathanael Ziliwu",s:752},{n:"Rezqy Akbar Prasetyo",s:879},{n:"Rizky Mahendra Simamora",s:827},{n:"Steven Imanuel Yudhistira",s:762},{n:"Veronica Juanita Dastin",s:823},{n:"Yuniar Qolby",s:829},{n:"Zhaky Andra Dinata",s:877}];
 var BAR_MIN=78,BAR_MAX=96,H=34;
 var urut=siswa.slice().sort(function(a,b){return b.s-a.s});
 // Peringkat "padat": nilai sama = peringkat sama, peringkat berikutnya tetap berurutan (1,2,2,3,...)
@@ -621,7 +647,7 @@ function growPodium(){
 function slot(r){return document.querySelector('.slot[data-r="'+r+'"]')}
 function show(r){
   var G=grp(r),p=G[0],nama=G.map(function(x){return x.n}).join(" & "),sl=slot(r),nm=sl.querySelector(".nm"),sc=sl.querySelector(".sc b");
-  var av=sl.querySelector(".av"),im=new Image();im.alt=nama;im.onerror=function(){av.textContent=ini(p.n)};im.src=r+".png";av.textContent="";av.appendChild(im);nm.textContent="";sc.textContent="0";
+  var av=sl.querySelector(".av"),im=new Image();im.alt=nama;im.onerror=function(){av.textContent=ini(p.n)};im.src=r+".png";av.textContent="";av.appendChild(im);var tk=av._tk=(av._tk||0)+1,ok2=false,im2=new Image();im.className="s1";im2.alt=nama;im2.className="b2";im2.onload=function(){ok2=true};im2.src=r+""+r+".png";setTimeout(function(){if(av._tk===tk){im.classList.remove("s1");im.classList.add("s2")}},900);setTimeout(function(){if(av._tk===tk)im.classList.remove("s2")},3700);setTimeout(function(){if(av._tk!==tk||!ok2)return;av.appendChild(im2);void im2.offsetWidth;im2.style.opacity=1},7200);nm.textContent="";sc.textContent="0";
   sl.classList.add("in");fanfare();var fl=$("flash"),mn=document.querySelector("main");fl.style.setProperty("--c",["#ffcf4a","#dce9f5","#f29a62"][r-1]);fl.classList.remove("go");void fl.offsetWidth;fl.classList.add("go");var cn=$("count");cn.textContent=r;cn.classList.remove("pop");void cn.offsetWidth;cn.classList.add("pop");var bx=sl.getBoundingClientRect(),rg=document.createElement("i");rg.className="ring";rg.style.cssText="left:"+(bx.left+bx.width/2)+"px;top:"+(bx.top+bx.height/3)+"px;--c:"+["#ffcf4a","#dce9f5","#f29a62"][r-1];document.body.appendChild(rg);setTimeout(function(){rg.remove()},1000);if(navigator.vibrate)navigator.vibrate(r===1?[300,60,300,60,600]:[250,50,250]);burst(sl.getBoundingClientRect().left+sl.offsetWidth/2,innerHeight*.35,r===1?3:1);
   var i=0;(function type(){if(i<nama.length){nm.textContent=nama.slice(0,++i);setTimeout(type,G.length>1?25:45)}})();
   var t0=performance.now();(function cnt(t){var k=Math.min((t-t0)/1200,1);sc.textContent=Math.round(p.s*k);if(k<1){tick(k);requestAnimationFrame(cnt)}else ding()})(t0);
