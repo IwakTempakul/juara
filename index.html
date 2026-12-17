@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Hasil Belajar Semester Ganjil Kelas XI Kimia Analisis</title>
 <meta name="claude:search" content="Halaman pengumuman juara kelas bergaya game bertema laboratorium kimia untuk Kelas XI Kimia Analisis. Setelah kertas rumus kimia dirobek, nama murid dan nilainya muncul dengan bar memanjang, lalu daftar diurutkan dan juara 3, 2, 1 diumumkan di podium dengan kembang api. Mirip acara awarding atau leaderboard.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@500;600;700&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600;800&display=swap">
 <style>
 :root{--night:#07081a;--gold:#f6c453;--gold2:#fff1b8;--crim:#8c1022;--crim2:#c4162f;--silver:#d5dbe8;--bronze:#e0985c;--txt:#f5efe0;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -316,6 +316,69 @@ button:active{box-shadow:inset 0 -1px 0 rgba(0,70,80,.45)}
 
 /* isi raksa: perak metalik dengan meniskus cembung */
 #intro #lfill{background:linear-gradient(#6b737c 0,#eef2f5 22%,#fff 30%,#aeb6be 52%,#59616a 78%,#c5ccd3 100%);border-radius:0 12px 12px 0/0 50% 50% 0;box-shadow:2px 0 4px rgba(0,0,0,.45),inset -2px 0 3px rgba(255,255,255,.8)}
+
+/* papan nilai: setiap baris = tabung reaksi berisi raksa */
+.row{border-radius:14px 4px 4px 14px;background:rgba(170,220,240,.1);box-shadow:inset 0 0 0 1.5px rgba(190,235,255,.55),inset 0 5px 7px -4px rgba(255,255,255,.3)}
+.row .bar i{opacity:1;border-radius:0 12px 12px 0/0 50% 50% 0;background-image:linear-gradient(#56606a 0%,#c3ccd3 17%,#f6f9fb 29%,#a9b2ba 52%,#69737d 80%,#8b959e 100%);box-shadow:2px 0 4px rgba(0,0,0,.4)}
+.row .bar i::after{display:none}
+.row.done .bar i{opacity:.7}
+.row .bar::after{content:"";position:absolute;left:8px;right:4px;bottom:0;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 10%)}
+.row .nn,.row .no,.row .v{color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000}
+
+/* nama & poin: pelat gelap + font profesional */
+.row .no,.row .nn,.row .v{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;letter-spacing:.01em;color:#fff;text-shadow:none;top:2px;bottom:2px;background:rgba(3,18,32,.8);border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.row .no{left:4px;width:17px;justify-content:center;display:flex;align-items:center;font-size:.62rem;color:#9fe9ee}
+.row .nn{left:24px;right:auto;max-width:calc(100% - 66px);padding:0 6px;font-size:.7rem;line-height:1.1}
+.row .v{right:4px;padding:0 5px;font-size:.7rem;font-variant-numeric:tabular-nums;color:var(--gold2)}
+.row.hit .nn,.row.hit .v,.row.hit .no{background:rgba(3,18,32,.92)}
+
+/* tanpa sorotan: teks diberi garis tepi gelap agar terbaca di atas raksa */
+.row .no,.row .nn,.row .v,.row.hit .nn,.row.hit .v,.row.hit .no{background:none;box-shadow:none;border-radius:0;top:0;bottom:0;padding:0;font-weight:700;color:#fff;text-shadow:-1px -1px 0 #04121f,1px -1px 0 #04121f,-1px 1px 0 #04121f,1px 1px 0 #04121f,0 0 3px #04121f,0 1px 4px #04121f}
+.row .nn{left:24px;right:34px;max-width:none}
+.row .v{right:5px}
+.row .no{color:#bff6f8}
+
+/* setelah urut selesai: raksa juara berubah warna selama 3 detik */
+.row .bar i::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity 3s linear;background-image:var(--g)}
+.row.c1 .bar i::before,.row.c2 .bar i::before,.row.c3 .bar i::before{opacity:1}
+.row.c1{--g:linear-gradient(#7a5200 0,#e2a61b 17%,#fff3b0 29%,#f0b72a 52%,#9a6a00 80%,#c48a10 100%)}
+.row.c2{--g:linear-gradient(#5d7288 0,#dbe7f3 17%,#fff 29%,#b4c6d8 52%,#6f8499 80%,#9db0c3 100%)}
+.row.c3{--g:linear-gradient(#5a2a10 0,#d9854a 17%,#ffd0a8 29%,#c9723a 52%,#7a3a18 80%,#a8582a 100%)}
+.row.t1,.row.t2,.row.t3{box-shadow:inset 0 0 0 1.5px rgba(190,235,255,.55)}
+.row .bar i{background-image:linear-gradient(#262c32 0%,#5f6972 17%,#8b959e 29%,#4d565f 52%,#2b3137 80%,#3d454c 100%)}
+
+/* gaya resmi: judul serif, tombol navy-emas */
+h1,h2,.top b,.ped span,#count,#pesan h2,.bh{font-family:"STIX Two Text",Georgia,serif;font-weight:700}
+button,.nm,.sc b,.av,.p{font-family:"IBM Plex Sans",system-ui,sans-serif}
+button{clip-path:none;border-radius:6px;border:1px solid #c9a95c;color:#f3e7bd;background:linear-gradient(#18436e,#0b2845);font:600 .85rem "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.85em 2.1em;box-shadow:0 0 0 3px rgba(5,20,36,.55),0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2);transition:border-color .2s,filter .2s,transform .1s}
+button:hover:not(:disabled){border-color:#f0d98a;filter:brightness(1.15)}
+button:active:not(:disabled){transform:translateY(1px);box-shadow:0 0 0 3px rgba(5,20,36,.55),0 2px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+.bh{text-shadow:none;letter-spacing:.02em;font-size:clamp(1.3rem,5vw,1.9rem)}
+.bh::after{content:"";display:block;width:64px;height:2px;margin:6px auto 0;background:#c9a95c}
+.top b{background:none;-webkit-text-fill-color:#f1dc9a;color:#f1dc9a;animation:none;text-shadow:0 2px 0 rgba(0,0,0,.55);letter-spacing:.02em}
+#pesan h2{text-shadow:none;color:#f1dc9a}
+#count{-webkit-text-stroke:0;color:#f1dc9a;text-shadow:0 4px 0 rgba(0,0,0,.5)}
+
+/* tema papan total poin: merah marun & emas */
+body:has(#board.on){background:radial-gradient(ellipse 90% 60% at 50% 100%,rgba(200,70,90,.35),transparent 70%),radial-gradient(ellipse at 50% 0,#5c1a2f,#1c0710 70%)}
+body:has(#board.on)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='145'%3E%3Cpath d='M42 0v24L0 48v49l42 24v24M42 121l42-24V48L42 24' fill='none' stroke='%23ffc98a' stroke-opacity='.1' stroke-width='1.5'/%3E%3C/svg%3E")}
+body:has(#board.on) .bub i{border-color:rgba(255,205,160,.5)}
+body:has(#board.on) .row:not(.hit),body:has(#board.on) .row.t1:not(.hit),body:has(#board.on) .row.t2:not(.hit),body:has(#board.on) .row.t3:not(.hit){background:rgba(255,215,190,.08);box-shadow:inset 0 0 0 1.5px rgba(255,222,190,.5),inset 0 5px 7px -4px rgba(255,255,255,.28)}
+body:has(#board.on) .row .no{color:#ffd9b0}
+body:has(#board.on) .bh::after{background:#e0b25c}
+body:has(#board.on) button{background:linear-gradient(#7b2742,#4a1024);border-color:#e0b25c;color:#fbe9c0}
+
+/* papan total poin: hijau zamrud tua (ganti dari marun) */
+body:has(#board.on){background:radial-gradient(ellipse 90% 60% at 50% 100%,rgba(50,190,130,.3),transparent 70%),radial-gradient(ellipse at 50% 0,#0e4a38,#04140e 70%)}
+body:has(#board.on) button{background:linear-gradient(#17664e,#0a3a2b);border-color:#e0b25c;color:#fbe9c0}
+
+/* papan total poin: hitam beraksen emas */
+body:has(#board.on){background:radial-gradient(ellipse 80% 45% at 50% 100%,rgba(224,178,92,.2),transparent 70%),radial-gradient(ellipse at 50% 0,#1b1812,#050505 70%)}
+body:has(#board.on) .bub i{border-color:rgba(224,178,92,.45)}
+body:has(#board.on) .row:not(.hit),body:has(#board.on) .row.t1:not(.hit),body:has(#board.on) .row.t2:not(.hit),body:has(#board.on) .row.t3:not(.hit){background:rgba(224,178,92,.07);box-shadow:inset 0 0 0 1.5px rgba(224,178,92,.55),inset 0 5px 7px -4px rgba(255,235,190,.22)}
+body:has(#board.on) .row .no{color:#e0b25c}
+body:has(#board.on) button{background:linear-gradient(#1d1a14,#080808);border-color:#e0b25c;color:#f1dc9a}
+#pesan h2{color:#ffc72c;-webkit-text-fill-color:#ffc72c;text-shadow:none}
 </style>
 </head>
 <body>
@@ -365,7 +428,7 @@ button:active{box-shadow:inset 0 -1px 0 rgba(0,70,80,.45)}
 <div id="credits" aria-label="Penutup"><div id="crl"></div></div>
 <script>
 // MAXS = perkiraan nilai maksimal total (12 mapel x 100). Data murid: urutan bebas.
-var MAXS=1200,siswa=[{n:"Abdi Fathoni",s:1048},{n:"Abdul Wahab",s:976},{n:"Aisyila Kurnia",s:1009},{n:"Alqus Khoiri Sabastian",s:942},{n:"Amelya Fitri",s:1006},{n:"Arnesya Febriana Dwi Wulandari Fatecha",s:983},{n:"Azriel Zailani",s:1029},{n:"Bastian Efendi",s:1041},{n:"Chila Nafisha Putri",s:964},{n:"Dennisa Serfiani",s:1034},{n:"Dewi Nur Maharani",s:1045},{n:"Fadhilah Nur Fauziyyah",s:1006},{n:"Fatimah Zahra",s:1025},{n:"Kartika Eka Pratiwi",s:1054},{n:"M. Abid Dhaifullah Fahrul",s:965},{n:"Maria Sinta Bela",s:968},{n:"Maulida Nadjhua",s:1029},{n:"Meylan Sari",s:1016},{n:"Muhammad Daffa Hafidz Dzaki Pahrein",s:950},{n:"Muhammad Rajabil Rahman",s:998},{n:"Muhammad Reno Pratama Putra",s:908},{n:"Muhammad Ridho",s:1006},{n:"Natasya Aulia Anggraeni",s:1007},{n:"Nur Syabila",s:1024},{n:"Putri Nur Azizah",s:1020},{n:"Respati Rangga Kienoya",s:1003},{n:"Reynold Nathanael Ziliwu",s:982},{n:"Rezqy Akbar Prasetyo",s:1012},{n:"Rizky Mahendra Simamora",s:1001},{n:"Steven Imanuel Yudhistira",s:965},{n:"Veronica Juanita Dastin",s:1000},{n:"Yuniar Qolby",s:988},{n:"Zhaky Andra Dinata",s:1039}];
+var MAXS=1000,siswa=[{n:"Abdi Fathoni",s:893},{n:"Abdul Wahab",s:835},{n:"Aisyila Kurnia",s:854},{n:"Alqus Khoiri Sabastian",s:805},{n:"Amelya Fitri",s:843},{n:"Arnesya Febriana Dwi Wulandari Fatecha",s:820},{n:"Azriel Zailani",s:898},{n:"Bastian Efendi",s:863},{n:"Chila Nafisha Putri",s:820},{n:"Dennisa Serfiani",s:887},{n:"Dewi Nur Maharani",s:876},{n:"Fadhilah Nur Fauziyyah",s:863},{n:"Fatimah Zahra",s:887},{n:"Kartika Eka Pratiwi",s:902},{n:"M. Abid Dhaifullah Fahrul",s:816},{n:"Maria Sinta Bela",s:820},{n:"Maulida Nadjhua",s:880},{n:"Meylan Sari",s:867},{n:"Muhammad Daffa Hafidz Dzaki Pahrein",s:802},{n:"Muhammad Rajabil Rahman",s:849},{n:"Muhammad Reno Pratama Putra",s:806},{n:"Muhammad Ridho",s:841},{n:"Natasya Aulia Anggraeni",s:846},{n:"Nur Syabila",s:869},{n:"Putri Nur Azizah",s:879},{n:"Respati Rangga Kienoya",s:848},{n:"Reynold Nathanael Ziliwu",s:752},{n:"Rezqy Akbar Prasetyo",s:879},{n:"Rizky Mahendra Simamora",s:827},{n:"Steven Imanuel Yudhistira",s:762},{n:"Veronica Juanita Dastin",s:823},{n:"Yuniar Qolby",s:829},{n:"Zhaky Andra Dinata",s:877}];
 var BAR_MIN=78,BAR_MAX=96,H=34;
 var urut=siswa.slice().sort(function(a,b){return b.s-a.s});
 // Peringkat "padat": nilai sama = peringkat sama, peringkat berikutnya tetap berurutan (1,2,2,3,...)
@@ -438,8 +501,9 @@ $("bgo").onclick=function(){
   var b=this;hideBtn("bgo");
   if(!sorted){
     ord=urut;lay();
-    rows.forEach(function(r){var k=urut.indexOf(r.p);r.no.textContent=r.p.rk;if(r.p.rk<=3)r.el.classList.add("t"+r.p.rk)});
-    setTimeout(function(){sorted=true;b.textContent="Juara Kelas";fanfare();showBtn("bgo")},2200);
+    rows.forEach(function(r){r.no.textContent=r.p.rk});
+    setTimeout(function(){fanfare();rows.forEach(function(r){if(r.p.rk<=3)r.el.classList.add("c"+r.p.rk)})},1400);
+    setTimeout(function(){sorted=true;b.textContent="Juara Kelas";showBtn("bgo")},4400);
     return;
   }
   rows.forEach(function(r){if(r.p.rk>3)r.el.classList.add("dim")});fanfare();
