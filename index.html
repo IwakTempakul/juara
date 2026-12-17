@@ -405,6 +405,7 @@ body:has(:is(#board.on,#stage.on)) button{background:linear-gradient(#1b4170,#0b
 .slot .av img.s1{filter:brightness(0) grayscale(1)}
 .slot .av img.s2{filter:brightness(1) grayscale(1)}
 .slot .av img.b2{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease-in-out}
+#rest .p{border-color:var(--pc,var(--gold));color:var(--pc,var(--gold));background:var(--pb,transparent);font-weight:700}
 </style>
 </head>
 <body>
@@ -664,7 +665,7 @@ function finale(){fw=true;loop();$("rest").classList.add("on");$("thx").classLis
     setTimeout(ronde,800+Math.random()*2200)})()}
 function reset(){fw=false;rank=3;document.querySelectorAll(".slot").forEach(function(e){e.classList.remove("in")});$("rest").classList.remove("on");$("thx").classList.remove("on");hideBtn("go");setTimeout(run,1200)}
 function ini(n){var a=n.split(" ");return(a[0][0]+(a[1]?a[1][0]:"")).toUpperCase()}
-var L=$("list");for(var i=0;i<urut.length;i++){if(urut[i].rk<4||urut[i].rk>10)continue;var li=document.createElement("li");li.innerHTML='<span class="p">'+urut[i].rk+'</span><span class="n"></span><span class="s">'+urut[i].s+"</span>";li.children[1].textContent=urut[i].n;L.appendChild(li)}
+var L=$("list");for(var i=0;i<urut.length;i++){if(urut[i].rk<4||urut[i].rk>10)continue;var li=document.createElement("li");li.innerHTML='<span class="p">'+urut[i].rk+'</span><span class="n"></span><span class="s">'+urut[i].s+"</span>";li.children[1].textContent=urut[i].n;var hh=[4,28,85,160,205,265,330][urut[i].rk-4];li.style.setProperty("--pc","hsl("+hh+",92%,68%)");li.style.setProperty("--pb","hsla("+hh+",92%,60%,.22)");L.appendChild(li)}
 // kembang api
 var cv=$("fw"),cx=cv.getContext("2d"),ps=[],fw=false,looping=false,cols=["#ff2d55","#ffd21f","#2fffc3","#b78cff","#ff5a36","#a8ff4a"];
 function sz(){cv.width=innerWidth;cv.height=innerHeight}sz();addEventListener("resize",sz);
